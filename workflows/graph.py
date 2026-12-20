@@ -1,6 +1,6 @@
 
 from langgraph.graph import StateGraph, START, END
-
+from retrieval.pipeline import retrieve_documents
 from workflows.state import ResearchState
 from tools.web_search import search_web
 from core.llm import generate_response
@@ -15,13 +15,25 @@ def research_node(state: ResearchState):
     return {"sources": sources}
 
 
+
 def context_node(state: ResearchState):
 
-    print("\n[Context Node] Preparing evidence...")
+    print("\n[Retrieval Node] Performing semantic search...")
+
+    results = retrieve_documents(
+        query=state["question"],
+        sources=state["sources"],
+        top_k=5
+    )
 
     context = ""
 
-    for i, source in enumerate(state["sources"], start=1):
+    for i, source in enumerate(results, start=1):
+
+        print(
+            f"Retrieved: {source['title']} "
+            f"| Score: {source['similarity_score']:.4f}"
+        )
 
         context += f"""
 Source [{i}]
@@ -30,7 +42,10 @@ URL: {source['url']}
 Content: {source['content']}
 """
 
-    return {"context": context}
+    return {
+        "context": context,
+        "sources": results
+    }
 
 
 def generation_node(state: ResearchState):
