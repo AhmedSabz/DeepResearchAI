@@ -1,0 +1,103 @@
+{
+    "question_id": "q2",
+    "question": "Compare dense retrieval and BM25 sparse retrieval for retrieval-augmented generation.",
+    "expected_topics": [
+        "Semantic embeddings",
+        "Keyword matching",
+        "Computational trade-offs",
+        "Retrieval limitations",
+        "Hybrid retrieval"
+    ],
+    "answer": "### Research Report\n\n#### Introduction\n\nThis report compares dense retrieval and BM25-based sparse retrieval in the context of Retrieval-Augmented Generation (RAG). The research question aims to evaluate the effectiveness of these techniques in hybrid retrieval systems and their impact on generation reliability. The findings are based on the provided citations [1] and [2].\n\n#### Key Findings\n\n1. **Dense Retrieval and BM25 Sparse Retrieval**:\n   - Dense retrieval relies on effective semantic embedding alignment, whereas BM25-based retrieval uses term frequency and inverse document frequency for relevance calculation. [1] [2]\n   \n2. **Hybrid Retrieval Techniques**:\n   - Hybrid retrieval techniques combine dense and sparse retrieval methods, offering complementary benefits. [1] [2] [3] [4] [5]\n   \n3. **Hybrid Approach in RAG Systems**:\n   - Hybrid retrieval augmented generation (RAG) systems often exhibit better performance in retrieval accuracy metrics compared to either dense-only or sparse-only retrieval methods. [4] [5]\n\n#### Acknowledged Knowledge Gaps\n\n1. **Detailed Comparison of Hybrid Retrieval Configurations**:\n   - The effectiveness of different hybrid retrieval configurations (e.g., static vs. dynamic hybrid) has not been thoroughly explored. [1]\n   \n2. **Impact of Specific Performance Metrics**:\n   - The specific impact of different performance metrics on generation reliability in hybrid retrieval augmented generation systems has not been investigated. [1]\n   \n3. **Impact of Embedding Models**:\n   - The influence of different embedding models on the effectiveness of dense retrieval in hybrid retrieval augmented generation systems has not been examined. [1]\n\n#### Research Limitations\n\n- The report is based on the provided citations and does not include new findings or invent additional claims.\n- The knowledge gaps mentioned highlight areas where further research is needed to fully understand the effectiveness and reliability of hybrid retrieval techniques in RAG systems.\n\n#### Conclusion\n\nThe research has shown that hybrid retrieval techniques, combining dense and sparse retrieval methods, are effective in improving retrieval accuracy in RAG systems. However, the detailed comparison of different hybrid retrieval configurations, the specific impact of performance metrics, and the influence of embedding models on dense retrieval effectiveness remain areas for future investigation. Further research is necessary to fully understand the nuances and limitations of these hybrid retrieval techniques in RAG systems.",
+    "sources": [
+        {
+            "id": 16,
+            "title": "DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation",
+            "url": "https://arxiv.org/html/2503.23013v1",
+            "content": "# DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation ## 1 Introduction Our approach evaluates the relative effectiveness of each retrieval method by comparing the top-1 retrieved result from both BM25 and dense retrieval. This design is based on the understanding that sparse retrieval effectiveness depends primarily on term overlap between queries and documents, while dense retrieval relies on effective semantic embedding alignment. [...] ## 2 Related Work BM25 (Robertson et al., 1994), the predominant sparse retrieval algorithm, calculates relevance based on term frequency and inverse document frequency, efficiently handling exact keyword matching. Meanwhile, dense retrieval approaches (Karpukhin et al., 2020) leverage vector embeddings to capture semantic relationships beyond lexical overlap.",
+            "bm25_score": 9.119832051377344,
+            "hybrid_score": 0.03149801587301587,
+            "rerank_score": 6.263787746429443
+        },
+        {
+            "id": 14,
+            "title": "DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation",
+            "url": "https://arxiv.org/pdf/2503.23013",
+            "content": "# DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation ## Abstract Hybrid retrieval techniques in Retrieval-Augmented Generation (RAG) systems enhance information retrieval by combining dense and sparse (e.g., BM25-based) retrieval methods. However, existing approaches struggle with adaptability, as fixed weighting schemes fail to adjust to different queries. To address this, we propose DAT (Dynamic Alpha Tuning), a novel hybrid retrieval framework that dynamically balances dense retrieval and BM25 for each query. [...] # arXiv:2503.23013v2 [cs.IR] 3 Nov 2026 Hybrid retrieval (Ma et al., 2020; Sawarkar et al., 2024; Berntson, 2023) approaches combining sparse (e.g., BM25) and dense methods have demonstrated superior performance compared to either method alone. BM25 (Robertson et al., 1995) excels at precise keyword matching through term frequency calculations, while dense retrieval (Karpukhin et al., 2020) captures semantic relationships that may not involve direct lexical overlap. [...] Our approach evaluates the relative effectiveness of each retrieval",
+            "bm25_score": 9.81938474222149,
+            "hybrid_score": 0.03252247488101534,
+            "rerank_score": 5.67228889465332
+        },
+        {
+            "id": 9,
+            "title": "A Comparative Evaluation of Dense, Sparse, and Hybrid Retrieval for Improving Retrieval-Augmented Generation Reliability – IJERT",
+            "url": "https://www.ijert.org/a-comparative-evaluation-of-dense-sparse-and-hybrid-retrieval-for-improving-retrieval-augmented-generation-reliability-ijertv15is090411",
+            "content": "We compare four retrieval configurationsdense-only, sparse-only (BM25), static hybrid, and dynamic hybridusing retrieval accuracy and generation-reliability metrics. Our results demonstrate that static hybrid retrieval achieves an 11-percentage-point increase in faithfulness over dense-only retrieval, and a 7-percentage-point decrease in the hallucination rate over sparse-only retrieval. [...] The second type is sparse retrieval, which represents queries and documents using weighted term vectors, as in the classic BM25 ranking function \\ and learned sparse models such as SPLADE \\, and retrieves passages through lexical matching. However, each retrieval paradigm has complementary limitations: dense retrieval may miss exact lexical matches, while sparse retrieval may fail to capture semantic similarity. [...] Contributions based on the gaps highlighted include: - An integrated, retriever-swappable RAG pipeline that works with dense-only, sparse-only, static hybrid, and dynamic hybrid retrieval. - A joint evaluation methodology that presents results with retrieval accuracy metrics and RAG reliability metrics (faithfulness, hallucination rate, and",
+            "bm25_score": 9.97557898604432,
+            "hybrid_score": 0.03252247488101534,
+            "rerank_score": 4.741236209869385
+        },
+        {
+            "id": 18,
+            "title": "Evaluating Hybrid Retrieval Augmented Generation using Dynamic Test Sets: LiveRAG Challenge",
+            "url": "https://arxiv.org/html/2506.22644v1",
+            "content": "# Evaluating Hybrid Retrieval Augmented Generation using Dynamic Test Sets: LiveRAG Challenge ## 2. Methods ### 2.2. Retrieval Architecture Sparse Retrieval: OpenSearch BM25 based index. k=30 documents 2. (2) Dense Retrieval: Pinecone with E5 embeddings ( `intfloat/` `e5-base-v2`, size 768) and cosine similarity for retrieval. k=30 documents 3. (3) Hybrid Retrieval: Combined sparse and dense retrieval (k=30 each), selecting top 10 documents based on normalized score fusion ( Lee, 1995) [...] ## 3. Experimental Results ### 3.1. Retrieval Performance Analysis The hybrid approach matches sparse retrieval performance in most metrics, suggesting that the dense component provides complementary rather than additive benefits. However, the combination creates a more robust foundation for re-ranking and shows stronger downstream answer generation performance (Table 2). The most significant finding is the substantial improvement achieved by neural re-ranking. [...] | Name | MAP | Recip. Rank | nDCG@10 | Recall@1 | Recall@10 | Prec@1 | Prec@10",
+            "bm25_score": 8.839932811866731,
+            "hybrid_score": 0.03149801587301587,
+            "rerank_score": 4.4891252517700195
+        },
+        {
+            "id": 20,
+            "title": "DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation | alphaXiv",
+            "url": "https://www.alphaxiv.org/abs/2503.23013v1",
+            "content": "# DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation ## Experimental Design and Results The authors conducted comprehensive experiments on two benchmark datasets: SQuAD (English) and DRCD (Traditional Chinese), using Precision@1 and Mean Reciprocal Rank at 20 (MRR@20) as evaluation metrics. The experiments compared DAT against three baselines: BM25 Only, Dense Only, and Fixed Hybrid (with α=0.6, determined through grid search). [...] ### Hybrid-Sensitive Query Analysis The researchers conducted a focused analysis on queries where hybrid strategies make the most difference—subsets where BM25 and dense retrieval produce different rankings. This analysis revealed even more pronounced improvements: - On SQuAD's hybrid-sensitive subset (1,111 queries), DAT with GPT-4o achieved 7.5% improvement in Precision@1 over Fixed Hybrid (0.6976 vs. 0.6229) - On DRCD's subset (1,523 queries), the improvement was 6.4% (0.7150 vs. 0.6507)",
+            "bm25_score": 6.892239564416859,
+            "hybrid_score": 0.02904040404040404,
+            "rerank_score": 4.354848384857178
+        }
+    ],
+    "context": "\nSource [1]\nTitle: DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation\nURL: https://arxiv.org/html/2503.23013v1\nContent: # DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation ## 1 Introduction Our approach evaluates the relative effectiveness of each retrieval method by comparing the top-1 retrieved result from both BM25 and dense retrieval. This design is based on the understanding that sparse retrieval effectiveness depends primarily on term overlap between queries and documents, while dense retrieval relies on effective semantic embedding alignment. [...] ## 2 Related Work BM25 (Robertson et al., 1994), the predominant sparse retrieval algorithm, calculates relevance based on term frequency and inverse document frequency, efficiently handling exact keyword matching. Meanwhile, dense retrieval approaches (Karpukhin et al., 2020) leverage vector embeddings to capture semantic relationships beyond lexical overlap.\n\nSource [2]\nTitle: DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation\nURL: https://arxiv.org/pdf/2503.23013\nContent: # DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation ## Abstract Hybrid retrieval techniques in Retrieval-Augmented Generation (RAG) systems enhance information retrieval by combining dense and sparse (e.g., BM25-based) retrieval methods. However, existing approaches struggle with adaptability, as fixed weighting schemes fail to adjust to different queries. To address this, we propose DAT (Dynamic Alpha Tuning), a novel hybrid retrieval framework that dynamically balances dense retrieval and BM25 for each query. [...] # arXiv:2503.23013v2 [cs.IR] 3 Nov 2026 Hybrid retrieval (Ma et al., 2020; Sawarkar et al., 2024; Berntson, 2023) approaches combining sparse (e.g., BM25) and dense methods have demonstrated superior performance compared to either method alone. BM25 (Robertson et al., 1995) excels at precise keyword matching through term frequency calculations, while dense retrieval (Karpukhin et al., 2020) captures semantic relationships that may not involve direct lexical overlap. [...] Our approach evaluates the relative effectiveness of each retrieval\n\nSource [3]\nTitle: A Comparative Evaluation of Dense, Sparse, and Hybrid Retrieval for Improving Retrieval-Augmented Generation Reliability – IJERT\nURL: https://www.ijert.org/a-comparative-evaluation-of-dense-sparse-and-hybrid-retrieval-for-improving-retrieval-augmented-generation-reliability-ijertv15is090411\nContent: We compare four retrieval configurationsdense-only, sparse-only (BM25), static hybrid, and dynamic hybridusing retrieval accuracy and generation-reliability metrics. Our results demonstrate that static hybrid retrieval achieves an 11-percentage-point increase in faithfulness over dense-only retrieval, and a 7-percentage-point decrease in the hallucination rate over sparse-only retrieval. [...] The second type is sparse retrieval, which represents queries and documents using weighted term vectors, as in the classic BM25 ranking function \\ and learned sparse models such as SPLADE \\, and retrieves passages through lexical matching. However, each retrieval paradigm has complementary limitations: dense retrieval may miss exact lexical matches, while sparse retrieval may fail to capture semantic similarity. [...] Contributions based on the gaps highlighted include: - An integrated, retriever-swappable RAG pipeline that works with dense-only, sparse-only, static hybrid, and dynamic hybrid retrieval. - A joint evaluation methodology that presents results with retrieval accuracy metrics and RAG reliability metrics (faithfulness, hallucination rate, and\n\nSource [4]\nTitle: Evaluating Hybrid Retrieval Augmented Generation using Dynamic Test Sets: LiveRAG Challenge\nURL: https://arxiv.org/html/2506.22644v1\nContent: # Evaluating Hybrid Retrieval Augmented Generation using Dynamic Test Sets: LiveRAG Challenge ## 2. Methods ### 2.2. Retrieval Architecture Sparse Retrieval: OpenSearch BM25 based index. k=30 documents 2. (2) Dense Retrieval: Pinecone with E5 embeddings ( `intfloat/` `e5-base-v2`, size 768) and cosine similarity for retrieval. k=30 documents 3. (3) Hybrid Retrieval: Combined sparse and dense retrieval (k=30 each), selecting top 10 documents based on normalized score fusion ( Lee, 1995) [...] ## 3. Experimental Results ### 3.1. Retrieval Performance Analysis The hybrid approach matches sparse retrieval performance in most metrics, suggesting that the dense component provides complementary rather than additive benefits. However, the combination creates a more robust foundation for re-ranking and shows stronger downstream answer generation performance (Table 2). The most significant finding is the substantial improvement achieved by neural re-ranking. [...] | Name | MAP | Recip. Rank | nDCG@10 | Recall@1 | Recall@10 | Prec@1 | Prec@10\n\nSource [5]\nTitle: DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation | alphaXiv\nURL: https://www.alphaxiv.org/abs/2503.23013v1\nContent: # DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation ## Experimental Design and Results The authors conducted comprehensive experiments on two benchmark datasets: SQuAD (English) and DRCD (Traditional Chinese), using Precision@1 and Mean Reciprocal Rank at 20 (MRR@20) as evaluation metrics. The experiments compared DAT against three baselines: BM25 Only, Dense Only, and Fixed Hybrid (with α=0.6, determined through grid search). [...] ### Hybrid-Sensitive Query Analysis The researchers conducted a focused analysis on queries where hybrid strategies make the most difference—subsets where BM25 and dense retrieval produce different rankings. This analysis revealed even more pronounced improvements: - On SQuAD's hybrid-sensitive subset (1,111 queries), DAT with GPT-4o achieved 7.5% improvement in Precision@1 over Fixed Hybrid (0.6976 vs. 0.6229) - On DRCD's subset (1,523 queries), the improvement was 6.4% (0.7150 vs. 0.6507)\n",
+    "evaluation": {
+        "id": "q2",
+        "question": "Compare dense retrieval and BM25 sparse retrieval for retrieval-augmented generation.",
+        "evaluation_status": "success",
+        "feedback": {
+            "faithfulness": "The answer is mostly satisfactory as it accurately summarizes the key findings from the provided evidence, particularly regarding the effectiveness of dense retrieval and BM25-based sparse retrieval in hybrid retrieval systems for RAG. The answer also acknowledges the limitations and gaps in current research, which is a valid point. However, the answer could benefit from more specific examples or data points from the evidence to support its claims.",
+            "answer_relevance": "The answer partially addresses the original question by summarizing key findings from the provided evidence, but it does not directly address the original question's expected topics in detail.",
+            "answer_completeness": "The answer addresses some of the expected topics and important parts of the original question, but it does not fully cover all the expected topics and may not be fully supported by the provided evidence.",
+            "citation_correctness": "The answer partially supports the claims made in the question, but there are some areas where the evidence does not directly support the answer or where the answer could be more nuanced."
+        },
+        "unsupported_claims": [
+            "The answer could benefit from more specific examples or data points from the evidence to support its claims."
+        ],
+        "missing_topics": [
+            "The answer does not provide a detailed comparison of different hybrid retrieval configurations, which is one of the expected topics.",
+            "The answer does not discuss the specific impact of performance metrics on generation reliability, which is another expected topic.",
+            "The answer does not examine the influence of embedding models on dense retrieval effectiveness, which is also one of the expected topics."
+        ],
+        "faithfulness": 0.75,
+        "answer_relevance": 0.5,
+        "answer_completeness": 0.5,
+        "citation_correctness": 0.5,
+        "total_citations": 14,
+        "unique_citations": 5,
+        "valid_citations": 14,
+        "citation_validity": 1.0,
+        "source_count": 5,
+        "unique_domains": 3,
+        "source_diversity": 0.6,
+        "research_latency_seconds": 359.0178755996749,
+        "evaluation_latency_seconds": 219.3051694999449,
+        "research_rounds": 3,
+        "search_queries": 7,
+        "unique_sources": 15,
+        "verified_claims": 4,
+        "verification_score": 1.0,
+        "termination_reason": "Maximum research rounds reached",
+        "knowledge_gaps": [
+            "Detailed comparison of the effectiveness of different hybrid retrieval configurations (e.g., static vs. dynamic hybrid).",
+            "Specific performance metrics and their impact on generation reliability in hybrid retrieval augmented generation systems.",
+            "The impact of different embedding models on dense retrieval effectiveness in hybrid retrieval augmented generation systems."
+        ]
+    }
+}

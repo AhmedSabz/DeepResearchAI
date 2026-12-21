@@ -1,0 +1,30 @@
+{
+    "total_questions": 5,
+    "successful_evaluations": 4,
+    "metric_sample_counts": {
+        "faithfulness": 4,
+        "answer_relevance": 5,
+        "answer_completeness": 5,
+        "citation_correctness": 5,
+        "citation_validity": 5,
+        "source_diversity": 5,
+        "research_latency_seconds": 5,
+        "evaluation_latency_seconds": 5,
+        "research_rounds": 5,
+        "search_queries": 5,
+        "unique_sources": 5,
+        "verification_score": 5
+    },
+    "faithfulness": 0.8125,
+    "answer_relevance": 0.7,
+    "answer_completeness": 0.7,
+    "citation_correctness": 0.6,
+    "citation_validity": 1.0,
+    "source_diversity": 0.88,
+    "research_latency_seconds": 735.8968429800123,
+    "evaluation_latency_seconds": 211.63746464001014,
+    "research_rounds": 3,
+    "search_queries": 7,
+    "unique_sources": 16.4,
+    "verification_score": 1.0
+}
