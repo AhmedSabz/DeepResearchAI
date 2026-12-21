@@ -287,6 +287,14 @@ Requirements:
 - Acknowledge missing information.
 - Clearly communicate research limitations.
 - Keep the report concise.
+- Answer every part of the original research question.
+- Use only claims supported by the supplied evidence.
+- Include citations using the supplied source identifiers.
+- Do not invent statistics, findings, or citations.
+- Explicitly acknowledge unanswered parts of the question.
+- Avoid repeating the same findings.
+- Keep the report concise and under 600 words.
+- Finish with a complete conclusion.
 
 Research question:
 {state["question"]}
@@ -304,7 +312,7 @@ Research termination reason:
 {reason}
 """
 
-    answer = generate_response(prompt)
+    answer = generate_response(prompt, stream=False, max_tokens=1536)
 
     return {
         "answer": answer,
