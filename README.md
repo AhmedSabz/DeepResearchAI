@@ -9,41 +9,52 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-blue)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector%20Search-orange)
 ![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black)
+![FP16](https://img.shields.io/badge/Inference-FP16-green)
 
 ## Overview
 
-DeepResearch AI is an autonomous multi-agent research system that combines large language models (LLMs), hybrid Retrieval-Augmented Generation (RAG), and CUDA-accelerated transformer fine-tuning to generate evidence-grounded research reports with citations.
+DeepResearch AI is an autonomous multi-agent research system that integrates large language models (LLMs), hybrid Retrieval-Augmented Generation (RAG), supervised transformer fine-tuning, and GPU-accelerated inference to generate evidence-grounded research reports with citations.
 
-The system autonomously decomposes complex research questions, retrieves relevant information, analyzes evidence, verifies claims, and iteratively conducts additional research through self-correcting agent workflows.
+The system autonomously decomposes complex research questions, retrieves and ranks relevant information, analyzes evidence, verifies factual claims, identifies knowledge gaps, and iteratively refines its research through self-correcting agent workflows.
 
-A fine-tuned MiniLM cross-encoder improves document ranking performance by **7.75% MRR@5** and **5.55% NDCG@5** over its pretrained baseline on sampled SciFact validation candidates.
+The project combines autonomous AI agents, information retrieval, deep learning, GPU computing, and quantitative machine learning evaluation.
 
-The system utilizes locally hosted open-weight language models and open-source machine learning frameworks, eliminating the need for paid LLM APIs.
+A fine-tuned MiniLM cross-encoder achieves a **7.33% improvement in MRR@10** and a **5.93% improvement in NDCG@10** over its pretrained baseline on 300 held-out SciFact queries.
+
+CUDA FP16 inference achieves a **4.09x speedup over GPU FP32**, reduces peak allocated GPU memory by **47.27%**, and processes approximately **2,077 query-document pairs per second** at batch size 32.
 
 ---
 
 ## Key Results
 
-| Metric | Result |
+| Achievement | Result |
 |---|---:|
 | Scientific Document Corpus | 5,183 documents |
 | Training Pairs | 4,175 |
-| Validation Pairs | 420 |
 | Hard-Negative Training Examples | 2,505 |
-| Validation MRR@5 Improvement | **+7.75%** |
-| Validation NDCG@5 Improvement | **+5.55%** |
-| Validation Recall@5 | **98.77%** |
+| Held-Out Test Queries | 300 |
+| Test Recall@10 | **83.28%** |
+| Test MRR@10 | **0.7001** |
+| Test NDCG@10 | **0.7273** |
+| Test MRR@10 Improvement over Pretrained | **+7.33%** |
+| Test NDCG@10 Improvement over Pretrained | **+5.93%** |
+| MRR@10 Improvement over BM25 | **+13.17%** |
 | Training Loss Reduction | **39.71%** |
-| Validation Loss Reduction | **8.94%** |
-| Total Epoch Execution Time | 52.19 seconds |
+| CUDA FP16 vs. CUDA FP32 Speedup | **4.09x** |
+| CUDA FP16 vs. CPU FP32 Speedup | **154.66x** |
+| GPU Memory Reduction at Batch Size 32 | **47.27%** |
+| Maximum Inference Throughput | **2,076.92 pairs/sec** |
+| Maximum Observed FP16 Logit Difference | **0.0040** |
+
+Retrieval quality metrics are measured on the held-out SciFact test dataset unless otherwise specified. GPU performance metrics are measured using controlled transformer forward-pass benchmarks.
 
 ---
 
 ## Features
 
-- **Autonomous Multi-Agent Research:** Specialized agents for research planning, information retrieval, evidence analysis, claim verification, reflection, and report generation.
-- **Hybrid RAG:** Combines semantic and keyword-based retrieval to identify relevant evidence.
-- **FAISS Vector Search:** Efficient similarity search using normalized transformer embeddings.
+- **Autonomous Multi-Agent Research:** Specialized agents for planning, information retrieval, evidence analysis, claim verification, reflection, and report generation.
+- **Hybrid RAG:** Combines dense semantic retrieval and sparse keyword retrieval.
+- **FAISS Vector Search:** Exact similarity search using normalized transformer embeddings.
 - **BM25 Sparse Retrieval:** Statistical keyword-based document ranking.
 - **Reciprocal Rank Fusion:** Combines dense and sparse retrieval rankings.
 - **Cross-Encoder Reranking:** Transformer-based query-document relevance scoring.
@@ -51,10 +62,13 @@ The system utilizes locally hosted open-weight language models and open-source m
 - **Hard-Negative Mining:** Generates challenging training examples using BM25 and FAISS.
 - **CUDA Acceleration:** GPU-accelerated transformer training and inference.
 - **Mixed-Precision Training:** FP16 computation with automatic gradient scaling.
+- **FP16 Inference Optimization:** Reduced-precision transformer inference.
+- **Batch Size Optimization:** Empirical evaluation of latency, throughput, and memory consumption.
+- **GPU Memory Profiling:** Peak allocated GPU tensor memory measurement.
 - **Autonomous Self-Correction:** Identifies knowledge gaps and generates follow-up research queries.
 - **Claim Verification:** Evaluates generated claims against retrieved evidence.
 - **Local LLM Inference:** Runs Qwen locally through Ollama.
-- **Quantitative ML Evaluation:** Measures retrieval quality using Recall@K, Precision@K, MRR@K, NDCG@K, and latency.
+- **Quantitative ML Evaluation:** Full-corpus retrieval benchmarking and controlled hardware performance experiments.
 
 ---
 
@@ -94,7 +108,8 @@ flowchart TD
 | Category | Technologies |
 |---|---|
 | Programming Language | Python |
-| Machine Learning | PyTorch, NumPy |
+| Deep Learning | PyTorch |
+| Numerical Computing | NumPy |
 | Natural Language Processing | Hugging Face Transformers, Sentence Transformers |
 | Large Language Models | Qwen 2.5, Ollama |
 | Agent Orchestration | LangGraph |
@@ -103,9 +118,12 @@ flowchart TD
 | Ranking Fusion | Reciprocal Rank Fusion |
 | Reranking | MiniLM Cross-Encoder |
 | GPU Computing | NVIDIA CUDA |
-| Mixed Precision | FP16, PyTorch AMP |
-| Optimization | AdamW, Learning Rate Scheduling |
+| Mixed-Precision Training | FP16, PyTorch AMP |
+| Inference Optimization | FP16, Batch Processing |
+| Optimization Algorithm | AdamW |
 | Web Search | Tavily |
+| Data Analysis | Pandas |
+| Visualization | Matplotlib |
 | Evaluation | Custom Information Retrieval Metrics |
 | Dataset | BEIR SciFact |
 | Training Environment | Google Colab, NVIDIA GPU |
@@ -125,7 +143,14 @@ Executes web searches, collects relevant documents, eliminates duplicate sources
 
 ### Retrieval Pipeline
 
-Processes retrieved documents through document chunking, transformer embeddings, FAISS similarity search, BM25 keyword retrieval, Reciprocal Rank Fusion, and cross-encoder reranking.
+Processes retrieved documents through:
+
+1. Document chunking
+2. Transformer-based embedding generation
+3. FAISS semantic similarity search
+4. BM25 keyword retrieval
+5. Reciprocal Rank Fusion
+6. Cross-encoder reranking
 
 ### Evidence Analysis Agent
 
@@ -184,7 +209,11 @@ For normalized embeddings, inner-product similarity is equivalent to cosine simi
 
 ### Sparse Retrieval
 
-BM25 ranks documents using term frequency, inverse document frequency, and document length normalization.
+BM25 ranks documents using:
+
+- Term frequency
+- Inverse document frequency
+- Document length normalization
 
 Sparse retrieval captures exact technical terminology and keyword relationships that may not be fully represented by dense embeddings.
 
@@ -196,7 +225,12 @@ $$
 RRF(d) = \sum_{r \in R} \frac{1}{k + rank_r(d)}
 $$
 
-The smoothing constant is configured as `k = 60`.
+Where:
+
+- `d` represents a document.
+- `R` represents the retrieval systems.
+- `rank_r(d)` represents the document's rank.
+- `k = 60` is the smoothing constant.
 
 ### Cross-Encoder Reranking
 
@@ -233,7 +267,7 @@ The original training split is divided into approximately 90% training and 10% v
 
 Training, validation, and test query IDs are disjoint to prevent query-level data leakage.
 
-The official test queries are excluded from training and validation.
+The official test queries are excluded from training and hyperparameter selection.
 
 ### Hard-Negative Mining
 
@@ -269,7 +303,7 @@ flowchart TD
     F --> G[CUDA Tensor Transfer]
 
     G --> H[Pretrained MiniLM Cross-Encoder]
-    H --> I[FP16 Forward Propagation]
+    H --> I[Mixed-Precision Forward Propagation]
     I --> J[Binary Cross-Entropy Loss]
     J --> K[Backpropagation]
     K --> L[Gradient Scaling and Clipping]
@@ -277,6 +311,7 @@ flowchart TD
 
     M --> N[Validation Evaluation]
     N --> O[Best Model Checkpoint]
+    O --> P[Held-Out SciFact Evaluation]
 ```
 
 ---
@@ -310,7 +345,7 @@ flowchart TD
 
 The training pipeline utilizes PyTorch's CUDA backend for GPU-accelerated tensor computation and transformer optimization.
 
-### Implementation
+### Implementation Highlights
 
 - Custom PyTorch Dataset and DataLoader
 - Dynamic padding and transformer tokenization
@@ -378,13 +413,15 @@ Both training and validation losses consistently decreased across all three epoc
 
 Epoch 3 achieved the lowest validation loss and was selected as the best model checkpoint.
 
-No clear signs of overfitting were observed during the three training epochs, although validation results alone do not establish generalization.
+No clear signs of overfitting were observed during the three training epochs.
+
+### Training Loss Visualization
+
+![Training and Validation Loss](evaluation/results/training_loss.png)
 
 ---
 
-## Model Evaluation
-
-### Pretrained vs. Fine-Tuned Cross-Encoder
+## Validation Evaluation
 
 The pretrained and fine-tuned MiniLM cross-encoders were evaluated on 81 validation queries containing 420 labeled query-document pairs.
 
@@ -395,42 +432,216 @@ The pretrained and fine-tuned MiniLM cross-encoders were evaluated on 81 validat
 | NDCG@5 | 0.8402 | **0.8868** | **+5.55%** |
 | Average Reranking Latency | 29.13 ms | 16.93 ms | -41.87% |
 
-### Key Findings
-
-- Fine-tuning improved MRR@5 by 7.75%, demonstrating improved placement of the first relevant document.
-- NDCG@5 improved by 5.55%, demonstrating improved overall ranking quality.
-- Recall@5 remained at 98.77% on sampled validation candidates.
-- Training loss decreased by 39.71%.
-- Validation loss decreased by 8.94%.
-- Pretrained inference recorded approximately 181.27 MB of peak allocated GPU memory.
-
-The observed latency difference is not attributed directly to fine-tuning because the underlying model architecture remains unchanged.
+Fine-tuning improved document relevance ranking while maintaining Recall@5.
 
 These results measure sampled validation candidate ranking rather than full-corpus retrieval performance.
 
-### Preliminary Retrieval Benchmark
+The observed latency difference is not attributed directly to fine-tuning because the underlying model architecture remains unchanged.
 
-The initial retrieval benchmark compared four retrieval configurations using 12 documents and 8 manually labeled queries.
+---
 
-| Retrieval System | Recall@5 | Precision@5 | MRR@5 | NDCG@5 | Latency |
-|---|---:|---:|---:|---:|---:|
-| BM25 | 1.0000 | 0.2750 | 0.8750 | 0.8977 | 0.33 ms |
-| FAISS | 1.0000 | 0.2750 | 1.0000 | 1.0000 | 24.05 ms |
-| Hybrid RRF | 1.0000 | 0.2750 | 1.0000 | 1.0000 | 17.83 ms |
-| Hybrid + Reranker | 1.0000 | 0.2750 | 1.0000 | 1.0000 | 126.30 ms |
+## Full-Corpus SciFact Benchmark
 
-These preliminary results validate the retrieval implementation. The small dataset and observed ceiling effects limit their generalizability.
+The retrieval evaluation compares five retrieval configurations across all 5,183 scientific documents using 300 held-out test queries.
 
-### Evaluation Metrics
+The same hybrid retrieval configuration is used for both pretrained and fine-tuned cross-encoder reranking.
 
-| Metric | Description |
+### Evaluation Configuration
+
+| Parameter | Value |
 |---|---|
-| Recall@K | Fraction of relevant documents retrieved within the top K results |
-| Precision@K | Fraction of the top K results that are relevant |
-| MRR@K | Mean reciprocal rank of the first relevant document within the top K results |
-| NDCG@K | Ranking quality with greater importance assigned to highly ranked relevant documents |
-| Inference Latency | Average execution time per query or reranking operation |
-| GPU Memory | GPU memory allocated during computation |
+| Dataset | BEIR SciFact |
+| Corpus Size | 5,183 documents |
+| Test Queries | 300 |
+| Hybrid Candidate Pool | 50 documents |
+| Final Retrieved Documents | 10 |
+| Maximum Sequence Length | 256 tokens |
+| RRF Smoothing Constant | 60 |
+
+### Benchmark Results
+
+| Retrieval System | Recall@5 | Recall@10 | Precision@10 | MRR@10 | NDCG@10 | Latency |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.7284 | 0.7740 | 0.0850 | 0.6186 | 0.6519 | 23.13 ms |
+| FAISS | 0.7379 | 0.7833 | 0.0883 | 0.6047 | 0.6451 | 7.24 ms |
+| Hybrid RRF | 0.7445 | 0.8242 | 0.0917 | 0.6497 | 0.6878 | 33.25 ms |
+| Hybrid + Pretrained | 0.7518 | 0.8189 | 0.0920 | 0.6523 | 0.6866 | 164.88 ms |
+| Hybrid + Fine-Tuned | **0.7788** | **0.8328** | **0.0937** | **0.7001** | **0.7273** | 168.67 ms |
+
+### Retrieval Benchmark Visualization
+
+![SciFact Retrieval Benchmark](evaluation/results/scifact_benchmark.png)
+
+### Fine-Tuning Impact
+
+| Metric | Pretrained Reranker | Fine-Tuned Reranker | Relative Improvement |
+|---|---:|---:|---:|
+| Recall@5 | 0.7518 | 0.7788 | +3.59% |
+| Recall@10 | 0.8189 | 0.8328 | +1.70% |
+| MRR@10 | 0.6523 | 0.7001 | **+7.33%** |
+| NDCG@10 | 0.6866 | 0.7273 | **+5.93%** |
+
+### Comparison Against BM25
+
+| Metric | BM25 | Hybrid + Fine-Tuned | Relative Improvement |
+|---|---:|---:|---:|
+| Recall@5 | 0.7284 | 0.7788 | +6.92% |
+| Recall@10 | 0.7740 | 0.8328 | +7.60% |
+| MRR@10 | 0.6186 | 0.7001 | **+13.17%** |
+| NDCG@10 | 0.6519 | 0.7273 | **+11.57%** |
+
+### Key Findings
+
+- The fine-tuned cross-encoder achieved the highest performance across all five retrieval quality metrics.
+- Hybrid retrieval combines complementary lexical and semantic relevance signals.
+- Domain-specific supervised fine-tuning improved ranking performance on unseen scientific queries.
+- The fine-tuned reranking pipeline achieved better ranking quality with approximately 2.30% additional observed latency compared with the pretrained reranking pipeline.
+- Cross-encoder reranking improves retrieval quality at the cost of additional computational latency.
+
+---
+
+## GPU Inference Optimization
+
+The fine-tuned MiniLM cross-encoder was benchmarked across CPU FP32, CUDA FP32, and CUDA FP16 inference configurations.
+
+The experiments evaluate the effects of hardware acceleration, numerical precision, and batch size on transformer inference performance.
+
+```mermaid
+flowchart TD
+    A[Fine-Tuned MiniLM Checkpoint] --> B[Fixed Query-Document Inputs]
+    B --> C[Tokenization]
+    C --> D[CPU FP32]
+    C --> E[CUDA FP32]
+    C --> F[CUDA FP16]
+
+    D --> G[Batch Size Evaluation]
+    E --> G
+    F --> G
+
+    G --> H[Latency]
+    G --> I[Throughput]
+    G --> J[GPU Memory]
+    G --> K[Numerical Differences]
+```
+
+### Benchmark Configuration
+
+| Parameter | Value |
+|---|---|
+| Model | Fine-Tuned MiniLM Cross-Encoder |
+| Inference Configurations | CPU FP32, CUDA FP32, CUDA FP16 |
+| Batch Sizes | 1, 8, 16, 32, 64 |
+| Sequence Length | 256 tokens |
+| Warm-Up Iterations | 5 |
+| Timed Iterations | 20 |
+| Inference Mode | torch.inference_mode |
+| Timing Method | High-resolution timer with CUDA synchronization |
+| Memory Metric | Peak Allocated GPU Tensor Memory |
+
+### Inference Throughput
+
+Throughput is measured in query-document pairs per second.
+
+| Batch Size | CPU FP32 | CUDA FP32 | CUDA FP16 |
+|---:|---:|---:|---:|
+| 1 | 14.43 | 173.67 | 253.63 |
+| 8 | 14.14 | 484.53 | 1,887.78 |
+| 16 | 14.50 | 499.03 | 1,977.20 |
+| 32 | 13.43 | 507.28 | **2,076.92** |
+| 64 | 12.78 | 499.79 | 1,945.27 |
+
+![Inference Throughput](evaluation/results/inference_throughput.png)
+
+### Mean Batch Inference Latency
+
+| Batch Size | CPU FP32 | CUDA FP32 | CUDA FP16 |
+|---:|---:|---:|---:|
+| 1 | 69.31 ms | 5.76 ms | 3.94 ms |
+| 8 | 565.85 ms | 16.51 ms | 4.24 ms |
+| 16 | 1,103.42 ms | 32.06 ms | 8.09 ms |
+| 32 | 2,382.89 ms | 63.08 ms | **15.41 ms** |
+| 64 | 5,006.86 ms | 128.05 ms | 32.90 ms |
+
+![Inference Latency](evaluation/results/inference_latency.png)
+
+### GPU Memory Consumption
+
+Peak allocated GPU memory is measured in MiB.
+
+| Batch Size | CUDA FP32 | CUDA FP16 | Memory Reduction |
+|---:|---:|---:|---:|
+| 1 | 99.41 | 54.68 | 44.99% |
+| 8 | 127.83 | 70.04 | 45.21% |
+| 16 | 160.87 | 86.58 | 46.18% |
+| 32 | 226.97 | 119.68 | **47.27%** |
+| 64 | 363.15 | 188.99 | **47.96%** |
+
+![GPU Memory Consumption](evaluation/results/gpu_memory.png)
+
+### Hardware and Precision Speedup
+
+| Batch Size | CUDA FP32 vs. CPU FP32 | CUDA FP16 vs. CPU FP32 | CUDA FP16 vs. CUDA FP32 |
+|---:|---:|---:|---:|
+| 1 | 12.04x | 17.58x | 1.46x |
+| 8 | 34.27x | 133.52x | 3.90x |
+| 16 | 34.41x | 136.35x | 3.96x |
+| 32 | 37.78x | **154.66x** | **4.09x** |
+| 64 | 39.10x | 152.18x | 3.89x |
+
+### Optimal Measured Inference Configuration
+
+Among the evaluated configurations, CUDA FP16 with batch size 32 achieved the highest measured throughput.
+
+| Parameter | Result |
+|---|---:|
+| Precision | FP16 |
+| Device | CUDA |
+| Batch Size | 32 |
+| Sequence Length | 256 tokens |
+| Throughput | **2,076.92 pairs/sec** |
+| Mean Batch Latency | **15.41 ms** |
+| P95 Batch Latency | **16.45 ms** |
+| Peak Allocated GPU Memory | **119.68 MiB** |
+| Speedup over CPU FP32 | **154.66x** |
+| Speedup over CUDA FP32 | **4.09x** |
+| Memory Reduction over CUDA FP32 | **47.27%** |
+| Latency Reduction over CUDA FP32 | **75.58%** |
+
+### Numerical Precision Analysis
+
+Reduced-precision inference was compared against CPU FP32 logits to measure numerical differences.
+
+| Batch Size | Maximum Absolute Logit Difference | Mean Absolute Logit Difference |
+|---:|---:|---:|
+| 1 | 0.0037 | 0.0037 |
+| 8 | 0.0037 | 0.0018 |
+| 16 | 0.0027 | 0.0013 |
+| 32 | 0.0030 | 0.0013 |
+| 64 | 0.0040 | 0.0014 |
+
+The maximum observed absolute logit difference was 0.0040 across the benchmarked inputs.
+
+These results demonstrate small numerical deviations under FP16 inference. However, numerical similarity alone does not guarantee identical document rankings.
+
+### GPU Benchmark Methodology
+
+The performance profiling implementation uses:
+
+- Identical input batches across hardware and precision configurations
+- Fixed sequence length of 256 tokens
+- Model evaluation mode
+- Disabled gradient computation
+- Warm-up iterations before timing
+- CUDA synchronization for accurate timing
+- High-resolution execution timers
+- Average and P95 latency measurements
+- Throughput calculation
+- Peak allocated GPU memory profiling
+- Numerical comparison against CPU FP32 outputs
+
+The benchmark isolates transformer forward-pass execution. Tokenization, CPU-to-GPU input transfer, document retrieval, model loading, and LLM generation are excluded from the timed region.
+
+Consequently, the reported speedups represent model inference improvements rather than end-to-end research application speedups.
 
 ---
 
@@ -462,6 +673,23 @@ The reflection agent generates targeted follow-up queries when retrieved evidenc
 These constraints prevent unbounded agent execution and limit computational and API resource consumption.
 
 The verification score represents model-judged evidence support rather than independently established factual accuracy.
+
+---
+
+## Evaluation Metrics
+
+| Metric | Description |
+|---|---|
+| Recall@K | Fraction of relevant documents retrieved within the top K results |
+| Precision@K | Fraction of the top K results that are relevant |
+| MRR@K | Mean reciprocal rank of the first relevant document within the top K results |
+| NDCG@K | Ranking quality with greater importance assigned to highly ranked relevant documents |
+| Mean Latency | Average execution time |
+| P95 Latency | 95th percentile execution time |
+| Throughput | Number of query-document pairs processed per second |
+| GPU Memory | Peak allocated GPU tensor memory |
+| Speedup | Baseline latency divided by optimized latency |
+| Numerical Difference | Absolute difference between reference and reduced-precision logits |
 
 ---
 
@@ -501,7 +729,21 @@ DeepResearchAI/
 |   +-- dataset.py
 |   +-- metrics.py
 |   +-- benchmark.py
+|   +-- scifact_benchmark.py
+|   +-- gpu_benchmark.py
 |   +-- results/
+|       +-- pretrained_baseline.json
+|       +-- finetuned_validation.json
+|       +-- training_history.json
+|       +-- training_loss.png
+|       +-- scifact_benchmark.json
+|       +-- scifact_benchmark.png
+|       +-- gpu_benchmark.json
+|       +-- gpu_benchmark_metadata.json
+|       +-- gpu_speedup.csv
+|       +-- inference_throughput.png
+|       +-- inference_latency.png
+|       +-- gpu_memory.png
 |
 +-- workflows/
 |   +-- state.py
@@ -530,7 +772,9 @@ Datasets, trained model weights, virtual environments, and API credentials are e
 - Git
 - Ollama
 - Tavily API key
-- NVIDIA GPU and CUDA-compatible PyTorch installation for GPU training
+- NVIDIA GPU and CUDA-compatible PyTorch installation for GPU training and benchmarking
+
+GPU hardware is optional for CPU-based research inference.
 
 ### Clone the Repository
 
@@ -561,11 +805,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-For GPU training, ensure that the installed PyTorch build supports the available CUDA environment.
+For GPU training, ensure the installed PyTorch build supports the available CUDA environment.
 
 ### Configure Ollama
 
-Download Ollama from https://ollama.com/.
+Download Ollama from:
+
+https://ollama.com/
 
 Pull the Qwen model:
 
@@ -597,7 +843,7 @@ Never commit API credentials to version control.
 python main.py
 ```
 
-Example research question:
+### Example Research Question
 
 ```text
 Compare FP32, FP16, and BF16 precision in transformer
@@ -611,27 +857,27 @@ The final report contains supported findings, source citations, and acknowledged
 
 ---
 
-## Reproducing the Training Pipeline
+## Reproducing the Machine Learning Experiments
 
-### Download the Dataset
+### 1. Download the Dataset
 
 ```bash
 python -m training.download_dataset
 ```
 
-### Verify the Dataset
+### 2. Verify the Dataset
 
 ```bash
 python -m training.dataset
 ```
 
-### Generate Training and Validation Pairs
+### 3. Generate Training and Validation Pairs
 
 ```bash
 python -m training.prepare_pairs
 ```
 
-### Verify CUDA Availability
+### 4. Verify CUDA Availability
 
 ```python
 import torch
@@ -643,49 +889,63 @@ if torch.cuda.is_available():
     print("CUDA version:", torch.version.cuda)
 ```
 
-### Evaluate the Pretrained Model
+### 5. Evaluate the Pretrained Model
 
 ```bash
 python -m training.baseline
 ```
 
-### Fine-Tune the Cross-Encoder
+### 6. Fine-Tune the Cross-Encoder
 
 ```bash
 python -m training.train
 ```
 
-The best-performing model checkpoint is saved to:
+The best model checkpoint is saved to:
 
 ```text
 models/finetuned-reranker/
 ```
 
-Experiment results are saved to:
-
-```text
-evaluation/results/pretrained_baseline.json
-evaluation/results/training_history.json
-evaluation/results/finetuned_validation.json
-```
-
-### Run Retrieval Benchmark
+### 7. Run Preliminary Retrieval Evaluation
 
 ```bash
 python -m evaluation.benchmark
+```
+
+### 8. Run Full-Corpus SciFact Evaluation
+
+```bash
+python -m evaluation.scifact_benchmark
+```
+
+### 9. Run GPU Performance Benchmark
+
+```bash
+python -m evaluation.gpu_benchmark
+```
+
+Experiment results are saved to:
+
+```text
+evaluation/results/
 ```
 
 ---
 
 ## Engineering Design Decisions
 
-### Hybrid Retrieval
+### Hybrid Retrieval Instead of Dense Retrieval Alone
 
-Dense retrieval captures semantic relationships, while BM25 captures exact terminology. Combining both approaches provides complementary retrieval signals.
+Dense retrieval captures semantic relationships, while BM25 captures exact terminology.
 
-### Two-Stage Ranking
+Combining both approaches provides complementary retrieval signals and improves candidate retrieval diversity.
+
+### Two-Stage Retrieval Architecture
 
 Bi-encoders efficiently retrieve candidate documents, while cross-encoders perform more computationally expensive relevance scoring on a smaller candidate set.
+
+This architecture balances retrieval quality with computational efficiency.
 
 ### Hard-Negative Mining
 
@@ -695,9 +955,25 @@ Hard negatives provide more challenging training examples than random sampling a
 
 Fine-tuning a pretrained MiniLM model reduces computational requirements and leverages previously learned language representations.
 
-### CUDA and Mixed Precision
+### CUDA-Accelerated Training
 
-GPU acceleration enables parallel tensor computation, while mixed-precision training reduces computational and memory requirements for eligible operations.
+GPU acceleration enables parallel tensor computation for transformer forward propagation, backpropagation, and parameter optimization.
+
+### Mixed-Precision Training
+
+Automatic mixed-precision computation reduces memory and computational requirements for eligible operations while maintaining numerical stability through gradient scaling.
+
+### Reduced-Precision Inference
+
+FP16 inference reduces floating-point storage requirements and accelerates eligible GPU operations.
+
+Controlled benchmarks quantify the resulting latency, throughput, and memory improvements.
+
+### Empirical Batch Size Selection
+
+Batch sizes are evaluated experimentally rather than selected arbitrarily.
+
+Batch size 32 achieved the highest measured CUDA FP16 inference throughput among the tested configurations.
 
 ### Local LLM Inference
 
@@ -707,9 +983,13 @@ Locally hosted open-weight models eliminate per-token LLM API charges and provid
 
 Research iteration limits, query deduplication, and conditional graph routing prevent indefinite agent execution.
 
+### Modular Architecture
+
+Independent agent, retrieval, training, evaluation, and performance profiling modules improve maintainability, extensibility, and reproducibility.
+
 ### Reproducible Machine Learning
 
-Fixed random seeds, query-level dataset splitting, documented training configurations, validation-based checkpoint selection, and structured result logging support reproducible experimentation.
+Fixed random seeds, query-level dataset splitting, documented training configurations, validation-based checkpoint selection, and structured experiment logging support reproducible experimentation.
 
 ---
 
@@ -721,7 +1001,10 @@ Fixed random seeds, query-level dataset splitting, documented training configura
 - Unjudged documents may introduce false-negative training labels.
 - Cross-encoder reranking introduces additional computational latency.
 - Scientific-domain fine-tuning may not generalize equally well to other research domains.
-- Sampled validation rankings do not represent full-corpus retrieval performance.
+- GPU performance measurements depend on hardware, batch size, sequence length, and runtime conditions.
+- Forward-pass inference benchmarks do not represent end-to-end application latency.
+- Small FP16 logit differences do not independently establish equivalent retrieval ranking quality.
+- FAISS similarity search uses a CPU-based index; CUDA acceleration is applied to transformer computations.
 
 ---
 
@@ -751,3 +1034,7 @@ M.S. Computer Engineering | San Jose State University
 Artificial Intelligence | Machine Learning | Deep Learning | GPU Computing | ML Infrastructure | Software Engineering
 
 [GitHub](https://github.com/AhmedSabz)
+
+---
+
+DeepResearch AI demonstrates the end-to-end engineering of autonomous AI research workflows, hybrid information retrieval, supervised transformer fine-tuning, GPU inference optimization, and quantitative machine learning evaluation.
