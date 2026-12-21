@@ -7,12 +7,14 @@ class Reranker:
     def __init__(
         self,
         model_name="cross-encoder/ms-marco-MiniLM-L6-v2",
-        device="cpu"
+        device="cpu",
+        max_length=256
     ):
 
         self.model = CrossEncoder(
             model_name,
-            device=device
+            device=device,
+            max_length=max_length
         )
 
     def rerank(
@@ -32,7 +34,7 @@ class Reranker:
 
         scores = self.model.predict(
             pairs,
-            batch_size=8,
+            batch_size=16,
             show_progress_bar=False
         )
 
