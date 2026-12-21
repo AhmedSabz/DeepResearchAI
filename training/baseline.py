@@ -121,7 +121,8 @@ def main():
 
     model = CrossEncoder(
         MODEL_NAME,
-        device=DEVICE
+        device=DEVICE,
+        max_length=256
     )
 
     # Warm-up inference before benchmarking.
