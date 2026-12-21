@@ -18,7 +18,7 @@ def research_node(state: ResearchState):
 
 def context_node(state: ResearchState):
 
-    print("\n[Retrieval Node] Performing semantic search...")
+    print("\n[Retrieval Node] Performing hybrid search...")
 
     results = retrieve_documents(
         query=state["question"],
@@ -32,7 +32,7 @@ def context_node(state: ResearchState):
 
         print(
             f"Retrieved: {source['title']} "
-            f"| Score: {source['similarity_score']:.4f}"
+            f"| Hybrid Score: {source['hybrid_score']:.4f}"
         )
 
         context += f"""

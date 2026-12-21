@@ -1,10 +1,15 @@
 
+from functools import lru_cache
+
 from retrieval.chunking import chunk_text
 from retrieval.embeddings import EmbeddingModel
-from retrieval.vector_store import VectorStore
+from retrieval.hybrid import HybridRetriever
 
 
-embedding_model = EmbeddingModel()
+@lru_cache(maxsize=1)
+def get_embedding_model():
+
+    return EmbeddingModel()
 
 
 def retrieve_documents(
@@ -22,13 +27,21 @@ def retrieve_documents(
         for chunk in chunks:
 
             documents.append({
+                "id": len(documents),
                 "title": source["title"],
                 "url": source["url"],
                 "content": chunk
             })
 
-    store = VectorStore(embedding_model)
+    if not documents:
+        return []
 
-    store.add_documents(documents)
+    retriever = HybridRetriever(
+        documents,
+        get_embedding_model()
+    )
 
-    return store.search(query, top_k)
+    return retriever.search(
+        query=query,
+        top_k=top_k
+    )
