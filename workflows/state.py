@@ -8,6 +8,10 @@ class ResearchState(TypedDict):
 
     research_queries: list[str]
 
+    previous_queries: list[str]
+
+    all_sources: list[dict]
+
     sources: list[dict]
 
     context: str
@@ -21,5 +25,11 @@ class ResearchState(TypedDict):
     unsupported_claims: list[str]
 
     verification_score: float
+
+    research_round: int
+
+    max_rounds: int
+
+    termination_reason: str
 
     answer: str
