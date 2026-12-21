@@ -15,6 +15,11 @@ def main():
         "research_queries": [],
         "sources": [],
         "context": "",
+        "claims": [],
+        "knowledge_gaps": [],
+        "verified_claims": [],
+        "unsupported_claims": [],
+        "verification_score": 0.0,
         "answer": ""
     })
 
@@ -25,8 +30,12 @@ def main():
     ):
 
         print(f"[{i}] {source['title']}")
-
         print(source["url"])
+
+    print(
+        f"\nVerification score: "
+        f"{result['verification_score']:.2%}"
+    )
 
 
 if __name__ == "__main__":
