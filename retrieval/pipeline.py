@@ -1,6 +1,6 @@
-
 from functools import lru_cache
 
+from core.config import DEVICE
 from retrieval.chunking import chunk_text
 from retrieval.embeddings import EmbeddingModel
 from retrieval.hybrid import HybridRetriever
@@ -10,7 +10,7 @@ from retrieval.reranker import Reranker
 @lru_cache(maxsize=1)
 def get_embedding_model():
 
-    return EmbeddingModel()
+    return EmbeddingModel(device=DEVICE)
 
 
 @lru_cache(maxsize=1)
