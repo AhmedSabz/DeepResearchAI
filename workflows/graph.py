@@ -16,14 +16,16 @@ def research_node(state: ResearchState):
 
 
 
+
 def context_node(state: ResearchState):
 
-    print("\n[Retrieval Node] Performing hybrid search...")
+    print("\n[Retrieval Node] Performing hybrid retrieval and reranking...")
 
     results = retrieve_documents(
         query=state["question"],
         sources=state["sources"],
-        top_k=5
+        top_k=5,
+        candidate_k=15
     )
 
     context = ""
@@ -32,7 +34,8 @@ def context_node(state: ResearchState):
 
         print(
             f"Retrieved: {source['title']} "
-            f"| Hybrid Score: {source['hybrid_score']:.4f}"
+            f"| Hybrid: {source['hybrid_score']:.4f} "
+            f"| Rerank: {source['rerank_score']:.4f}"
         )
 
         context += f"""
@@ -46,7 +49,6 @@ Content: {source['content']}
         "context": context,
         "sources": results
     }
-
 
 def generation_node(state: ResearchState):
 

@@ -4,6 +4,7 @@ from functools import lru_cache
 from retrieval.chunking import chunk_text
 from retrieval.embeddings import EmbeddingModel
 from retrieval.hybrid import HybridRetriever
+from retrieval.reranker import Reranker
 
 
 @lru_cache(maxsize=1)
@@ -12,10 +13,17 @@ def get_embedding_model():
     return EmbeddingModel()
 
 
+@lru_cache(maxsize=1)
+def get_reranker():
+
+    return Reranker()
+
+
 def retrieve_documents(
     query: str,
     sources: list[dict],
-    top_k: int = 5
+    top_k: int = 5,
+    candidate_k: int = 15
 ):
 
     documents = []
@@ -41,7 +49,18 @@ def retrieve_documents(
         get_embedding_model()
     )
 
-    return retriever.search(
+    candidates = retriever.search(
         query=query,
+        top_k=candidate_k,
+        candidate_k=candidate_k
+    )
+
+    reranker = get_reranker()
+
+    results = reranker.rerank(
+        query=query,
+        documents=candidates,
         top_k=top_k
     )
+
+    return results
