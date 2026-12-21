@@ -12,6 +12,7 @@ def main():
 
     result = graph.invoke({
         "question": question,
+        "research_queries": [],
         "sources": [],
         "context": "",
         "answer": ""
@@ -19,8 +20,12 @@ def main():
 
     print("\n\nSources:")
 
-    for i, source in enumerate(result["sources"], start=1):
+    for i, source in enumerate(
+        result["sources"], start=1
+    ):
+
         print(f"[{i}] {source['title']}")
+
         print(source["url"])
 
 
