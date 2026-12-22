@@ -137,7 +137,8 @@ celerybeat.pid
 *.rdb
 *.aof
 *.pid
-
+# Private research sessions
+research_history/
 # RabbitMQ
 mnesia/
 rabbitmq/
