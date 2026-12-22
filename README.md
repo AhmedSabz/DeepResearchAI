@@ -383,6 +383,7 @@ Run the test suite:
 ```bash
 python -m unittest discover -p "test_*.py" -v
 ```
+<img width="1856" height="1142" alt="image" src="https://github.com/user-attachments/assets/823db5e0-9757-40f9-be0a-85452f459c0b" />
 
 ## Limitations
 
