@@ -384,6 +384,13 @@ Run the test suite:
 python -m unittest discover -p "test_*.py" -v
 ```
 <img width="1856" height="1142" alt="image" src="https://github.com/user-attachments/assets/823db5e0-9757-40f9-be0a-85452f459c0b" />
+<img width="1505" height="755" alt="image" src="https://github.com/user-attachments/assets/44a563bb-aedf-4360-89ee-f1e2a00c6471" />
+<img width="1850" height="1005" alt="image" src="https://github.com/user-attachments/assets/b5914db4-5061-4d0b-9871-cd85c10752e7" />
+<img width="1877" height="1030" alt="image" src="https://github.com/user-attachments/assets/25f4c01d-3095-4e4f-9e60-5b912643c27c" />
+<img width="1855" height="992" alt="image" src="https://github.com/user-attachments/assets/5aa4c7b1-1ace-465b-9cf4-25192a736c22" />
+<img width="1867" height="1027" alt="image" src="https://github.com/user-attachments/assets/20f1e66e-931c-49d1-86cb-ee97eff0f042" />
+
+
 
 ## Limitations
 
