@@ -33,3 +33,5 @@ class ResearchState(TypedDict):
     termination_reason: str
 
     answer: str
+    
+    new_passage_count: int

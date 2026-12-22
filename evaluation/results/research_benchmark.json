@@ -2,87 +2,52 @@
     {
         "id": "q1",
         "question": "How does mixed-precision training improve transformer performance on NVIDIA GPUs, and what are its numerical stability limitations?",
-        "evaluation_status": "success",
-        "feedback": {
-            "faithfulness": "The answer synthesizes the provided evidence well, highlighting key points about the benefits and limitations of mixed-precision training on NVIDIA GPUs. The evidence supports the claims made in the answer, particularly regarding performance improvements, gradient scaling, and numerical stability limitations. However, some of the limitations are acknowledged rather than directly supported by the evidence.",
-            "answer_relevance": "The answer provides a comprehensive overview of the benefits and limitations of mixed-precision training on NVIDIA GPUs, aligning well with the provided evidence. It addresses the key points about performance improvements, gradient scaling, hardware requirements, and numerical stability limitations. The answer synthesizes information from multiple sources effectively.",
-            "answer_completeness": "The answer addresses the expected topics and important parts of the original question, providing a comprehensive overview of mixed-precision training's benefits and limitations on NVIDIA GPUs. It covers key aspects such as FP16 and FP32 computation, tensor core acceleration, memory efficiency, and numerical stability limitations. However, it does not delve into specific hardware architectures, comparative studies, or the numerical stability of operations like reductions.",
-            "citation_correctness": "The evidence provided supports the claims made in the answer, but there are some areas where the answer could be more detailed or nuanced."
-        },
-        "unsupported_claims": [
-            "The answer does not explicitly state that NVIDIA's Automatic Mixed Precision (AMP) handles certain operations like reductions in FP32 precision to maintain stability, which is mentioned in the evidence but not directly supported by the evidence itself."
-        ],
-        "missing_topics": [
-            "The answer does not provide specific details about the mixed-precision capabilities and limitations of different NVIDIA hardware architectures (e.g., Volta, Ampere, Hopper).",
-            "It does not include detailed empirical evidence comparing mixed-precision training to single-precision training in terms of accuracy and performance across different transformer models and datasets.",
-            "The answer does not explore the numerical stability of mixed-precision operations, such as reductions, and its handling by NVIDIA's Automatic Mixed Precision (AMP)."
-        ],
-        "faithfulness": 0.75,
-        "answer_relevance": 0.75,
-        "answer_completeness": 0.75,
-        "citation_correctness": 0.75,
-        "total_citations": 18,
-        "unique_citations": 4,
-        "valid_citations": 18,
-        "citation_validity": 1.0,
-        "source_count": 5,
-        "unique_domains": 5,
-        "source_diversity": 1.0,
-        "research_latency_seconds": 330.1443378003314,
-        "evaluation_latency_seconds": 183.8116791001521,
-        "research_rounds": 3,
-        "search_queries": 7,
-        "unique_sources": 13,
-        "verified_claims": 4,
-        "verification_score": 1.0,
-        "termination_reason": "Maximum research rounds reached",
-        "knowledge_gaps": [
-            "Specific hardware architectures (e.g., Volta, Ampere, Hopper) and their specific mixed-precision capabilities and limitations.",
-            "Detailed empirical evidence comparing mixed-precision training to single-precision training in terms of accuracy and performance across different transformer models and datasets.",
-            "The impact of mixed-precision training on the numerical stability of operations like reductions and its handling by NVIDIA's Automatic Mixed Precision (AMP)."
-        ]
+        "evaluation_status": "failed",
+        "error": "prediction aborted, token repeat limit reached (status code: 500)"
     },
     {
         "id": "q2",
         "question": "Compare dense retrieval and BM25 sparse retrieval for retrieval-augmented generation.",
-        "evaluation_status": "success",
+        "evaluation_status": "partial",
         "feedback": {
-            "faithfulness": "The answer is mostly satisfactory as it accurately summarizes the key findings from the provided evidence, particularly regarding the effectiveness of dense retrieval and BM25-based sparse retrieval in hybrid retrieval systems for RAG. The answer also acknowledges the limitations and gaps in current research, which is a valid point. However, the answer could benefit from more specific examples or data points from the evidence to support its claims.",
-            "answer_relevance": "The answer partially addresses the original question by summarizing key findings from the provided evidence, but it does not directly address the original question's expected topics in detail.",
-            "answer_completeness": "The answer addresses some of the expected topics and important parts of the original question, but it does not fully cover all the expected topics and may not be fully supported by the provided evidence.",
-            "citation_correctness": "The answer partially supports the claims made in the question, but there are some areas where the evidence does not directly support the answer or where the answer could be more nuanced."
+            "faithfulness": "The answer contains factual claims that are supported by the evidence, but it also includes some claims that are not directly supported by the evidence or are not clearly linked to specific passages. The rating of 3 reflects that the answer is partially satisfactory.",
+            "answer_relevance": "The answer partially addresses the original question by summarizing key findings related to dense retrieval and BM25 sparse retrieval in retrieval-augmented generation. However, it does not directly address the specific research question posed, as it includes findings that are not directly related to the comparison between dense retrieval and BM25.",
+            "answer_completeness": "The answer addresses the expected topics and important parts of the original question, providing a comprehensive overview of the performance of dense retrieval and BM25 sparse retrieval in retrieval-augmented generation. It covers the use of semantic embeddings, computational trade-offs, and hybrid methods. However, it does not delve into specific details such as the impact on cross-paper questions and multi-hop questions, which were part of the expected topics."
         },
         "unsupported_claims": [
-            "The answer could benefit from more specific examples or data points from the evidence to support its claims."
+            "The claim that 'Dense retrieval using MiniLM outperforms BM25 across all metrics, with the largest gap at NDCG@5 (+0.046)' is supported by multiple passages (1, 3). However, the answer does not clearly link this claim to specific passages.",
+            "The claim that 'Hybrid retrieval methods consistently outperform either approach alone on heterogeneous benchmarks' is supported by multiple passages (1, 3, 7). However, the answer does not clearly link this claim to specific passages.",
+            "The claim that 'For multi-hop questions, dense retrieval outperforms BM25, indicating that semantic matching is more important than keyword overlap' is supported by passage 3. However, the answer does not clearly link this claim to specific passages.",
+            "The claim that 'Dense retrieval (MiniLM) surpasses BM25 across all metrics, with the largest gap at NDCG@5 (+0.046)' is supported by passage 3. However, the answer does not clearly link this claim to specific passages.",
+            "The claim that 'Hybrid retrieval methods consistently outperform either BM25 or dense retrieval alone on heterogeneous benchmarks' is supported by passages 1, 3, and 7. However, the answer does not clearly link this claim to specific passages."
         ],
         "missing_topics": [
-            "The answer does not provide a detailed comparison of different hybrid retrieval configurations, which is one of the expected topics.",
-            "The answer does not discuss the specific impact of performance metrics on generation reliability, which is another expected topic.",
-            "The answer does not examine the influence of embedding models on dense retrieval effectiveness, which is also one of the expected topics."
+            "The answer does not provide specific details on the performance of dense retrieval and BM25 on cross-paper questions compared to BM25, which was part of the expected topics.",
+            "The answer does not specify the performance of dense retrieval and BM25 on multi-hop questions, which was also part of the expected topics."
         ],
-        "faithfulness": 0.75,
+        "faithfulness": 0.5,
         "answer_relevance": 0.5,
-        "answer_completeness": 0.5,
-        "citation_correctness": 0.5,
-        "total_citations": 14,
-        "unique_citations": 5,
-        "valid_citations": 14,
+        "answer_completeness": 0.75,
+        "citation_correctness": null,
+        "total_citations": 8,
+        "unique_citations": 3,
+        "valid_citations": 8,
         "citation_validity": 1.0,
-        "source_count": 5,
-        "unique_domains": 3,
-        "source_diversity": 0.6,
-        "research_latency_seconds": 359.0178755996749,
-        "evaluation_latency_seconds": 219.3051694999449,
+        "source_count": 7,
+        "unique_domains": 6,
+        "source_diversity": 0.8571428571428571,
+        "research_latency_seconds": 707.1407497003675,
+        "evaluation_latency_seconds": 416.8753901999444,
         "research_rounds": 3,
-        "search_queries": 7,
-        "unique_sources": 15,
-        "verified_claims": 4,
-        "verification_score": 1.0,
+        "search_queries": 6,
+        "unique_sources": 18,
+        "verified_claims": 5,
+        "verification_score": 0.6666666666666666,
         "termination_reason": "Maximum research rounds reached",
         "knowledge_gaps": [
-            "Detailed comparison of the effectiveness of different hybrid retrieval configurations (e.g., static vs. dynamic hybrid).",
-            "Specific performance metrics and their impact on generation reliability in hybrid retrieval augmented generation systems.",
-            "The impact of different embedding models on dense retrieval effectiveness in hybrid retrieval augmented generation systems."
+            "The specific impact of dense retrieval on cross-paper questions compared to BM25 is not detailed.",
+            "The performance of dense retrieval and BM25 on multi-hop questions is not specified.",
+            "The exact performance differences between dense retrieval and BM25 on different types of queries (e.g., semantic vs. lexical) are not provided."
         ]
     },
     {
@@ -90,70 +55,86 @@
         "question": "Explain how retrieval-augmented generation reduces hallucinations in large language models.",
         "evaluation_status": "success",
         "feedback": {
-            "faithfulness": "The evidence directly supports the answer provided, as it outlines the effectiveness of retrieval-augmented generation (RAG) in reducing hallucinations in large language models (LLMs) and its grounding in verifiable facts from external knowledge sources.",
-            "answer_relevance": "The answer directly addresses the original question by explaining how retrieval-augmented generation reduces hallucinations in large language models, using the provided evidence as support.",
-            "answer_completeness": "The answer directly addresses the expected topics and important parts of the original question, providing a comprehensive overview of how retrieval-augmented generation reduces hallucinations in large language models.",
-            "citation_correctness": "The answer largely supports the claims made in the question using the provided evidence. The evidence from sources [1] and [2] directly supports the answer's claims about how RAG reduces hallucinations and its effectiveness in grounding outputs in verifiable facts. The answer also acknowledges the limitations and gaps in the current research, which is a positive aspect. However, the answer could benefit from including more specific citations from the evidence sources to strengthen its claims."
+            "faithfulness": "The answer is mostly incorrect or unsupported because it states that there are no evidence-linked findings, which contradicts the provided evidence. The evidence does support the claim that retrieval-augmented generation reduces hallucinations in large language models, but the answer does not provide specific evidence to support this claim.",
+            "answer_relevance": "The answer does not directly address the original question about how retrieval-augmented generation reduces hallucinations in large language models. Instead, it provides a general introduction and mentions some research gaps, but does not provide a specific explanation based on the evidence provided.",
+            "answer_completeness": "The answer does not directly address the expected topics and important parts of the original question. It acknowledges the limitations and gaps in the research but does not provide a detailed explanation of how retrieval-augmented generation reduces hallucinations.",
+            "citation_correctness": "The evidence provided does not directly support the claims made in the answer, as the answer does not cite any specific evidence passages that directly support the claims about how retrieval-augmented generation reduces hallucinations in large language models. The evidence focuses more on the concept of retrieval-augmented generation and its advantages, limitations, and potential solutions to hallucinations, but does not provide specific evidence for how it reduces hallucinations."
         },
-        "unsupported_claims": [],
-        "missing_topics": [],
-        "faithfulness": 1.0,
-        "answer_relevance": 1.0,
-        "answer_completeness": 1.0,
-        "citation_correctness": 0.75,
-        "total_citations": 11,
-        "unique_citations": 4,
-        "valid_citations": 11,
-        "citation_validity": 1.0,
+        "unsupported_claims": [
+            "The answer claims there are no evidence-linked findings, which is inconsistent with the provided evidence."
+        ],
+        "missing_topics": [
+            "The answer does not provide a clear explanation of how retrieval-augmented generation reduces hallucinations.",
+            "The answer focuses more on research gaps and limitations rather than addressing the core question.",
+            "The answer does not mention external knowledge retrieval, evidence grounding, document relevance, or citation support, which are expected topics."
+        ],
+        "faithfulness": 0.25,
+        "answer_relevance": 0.25,
+        "answer_completeness": 0.25,
+        "citation_correctness": 0.25,
+        "total_citations": 0,
+        "unique_citations": 0,
+        "valid_citations": 0,
+        "citation_validity": 0.0,
         "source_count": 5,
         "unique_domains": 5,
         "source_diversity": 1.0,
-        "research_latency_seconds": 2354.3864712999202,
-        "evaluation_latency_seconds": 190.25993049982935,
-        "research_rounds": 3,
-        "search_queries": 7,
-        "unique_sources": 18,
-        "verified_claims": 4,
-        "verification_score": 1.0,
-        "termination_reason": "Maximum research rounds reached",
+        "research_latency_seconds": 392.81122669996694,
+        "evaluation_latency_seconds": 254.28319510025904,
+        "research_rounds": 2,
+        "search_queries": 5,
+        "unique_sources": 15,
+        "verified_claims": 0,
+        "verification_score": 0.0,
+        "termination_reason": "Research stagnation detected",
         "knowledge_gaps": [
-            "Detailed comparison of RAG's effectiveness compared to other techniques for reducing hallucinations."
+            "Detailed empirical studies comparing RAG with other hallucination mitigation techniques in various NLP tasks.",
+            "Analysis of the impact of different retrieval strategies (sparse, dense, multimodal) on the performance of RAG.",
+            "Investigating the scalability of RAG in handling large and diverse knowledge bases, including the impact of knowledge base size and freshness on hallucination reduction."
         ]
     },
     {
         "id": "q4",
         "question": "Compare data parallelism, tensor parallelism, and pipeline parallelism in distributed deep learning.",
-        "evaluation_status": "partial",
+        "evaluation_status": "success",
         "feedback": {
-            "answer_relevance": "The answer partially addresses the original question by providing a comparison of data parallelism, tensor parallelism, and pipeline parallelism. However, it does not directly address the original question as it focuses more on summarizing the provided evidence and acknowledging gaps rather than directly comparing the techniques.",
-            "answer_completeness": "The answer addresses the expected topics and important parts of the original question, but it does not provide specific hardware requirements for implementing tensor parallelism and pipeline parallelism, which is a significant gap in the current research. The answer also does not include specific examples or case studies, which could have provided more depth and practical insights.",
-            "citation_correctness": "The answer contains some inaccuracies and unsupported claims that affect its overall quality."
+            "faithfulness": "The answer is mostly satisfactory as it accurately summarizes the key points from the provided evidence. However, it does not provide a comprehensive comparison of the three methods or delve into the remaining knowledge gaps as requested.",
+            "answer_relevance": "The answer directly addresses the original question by providing a comprehensive comparison of data parallelism, tensor parallelism, and pipeline parallelism in distributed deep learning. The answer synthesizes information from multiple sources to cover the key aspects of each technique, aligning with the expected topics. However, the answer does not include the specific knowledge gaps and limitations mentioned in the expected response, which could have been addressed to make it fully satisfactory.",
+            "answer_completeness": "The answer addresses the expected topics and important parts of the original question, but it does so in a somewhat fragmented manner and with some repetition. It provides a good overview of the three parallelism techniques but does not fully delve into the specific aspects like communication overhead and memory requirements as requested in the expected topics.",
+            "citation_correctness": "The answer contains several valid points supported by the evidence, but also includes some unsupported or partially supported claims. The rating of 3 reflects that the answer is partially satisfactory."
         },
-        "unsupported_claims": [],
-        "missing_topics": [
-            "The answer does not address the specific hardware requirements for implementing tensor parallelism and pipeline parallelism, which is a significant gap in the current research."
+        "unsupported_claims": [
+            "The answer does not provide a comprehensive comparison of data parallelism, tensor parallelism, and pipeline parallelism. It only touches on each method briefly and does not compare their strengths and weaknesses.",
+            "The answer does not address the remaining knowledge gaps, such as the energy efficiency impacts of the different parallelism methods and the optimal micro-batch sizes for different model architectures and hardware configurations."
         ],
-        "faithfulness": null,
-        "answer_relevance": 0.5,
+        "missing_topics": [
+            "The answer does not provide a comprehensive comparison of the techniques, especially in terms of communication overhead and memory requirements, which are expected topics.",
+            "The answer repeats information about data parallelism and pipeline parallelism without adding new insights or addressing the specific aspects of tensor parallelism.",
+            "The answer does not include a discussion on the impact of these techniques on energy efficiency, which is an important aspect not covered in the expected topics."
+        ],
+        "faithfulness": 0.75,
+        "answer_relevance": 0.75,
         "answer_completeness": 0.5,
-        "citation_correctness": 0.25,
-        "total_citations": 13,
-        "unique_citations": 3,
-        "valid_citations": 13,
+        "citation_correctness": 0.5,
+        "total_citations": 8,
+        "unique_citations": 5,
+        "valid_citations": 8,
         "citation_validity": 1.0,
-        "source_count": 5,
-        "unique_domains": 4,
-        "source_diversity": 0.8,
-        "research_latency_seconds": 360.5047148000449,
-        "evaluation_latency_seconds": 248.0457116002217,
-        "research_rounds": 3,
-        "search_queries": 7,
-        "unique_sources": 19,
-        "verified_claims": 4,
+        "source_count": 7,
+        "unique_domains": 5,
+        "source_diversity": 0.7142857142857143,
+        "research_latency_seconds": 585.6669540000148,
+        "evaluation_latency_seconds": 408.3376680999063,
+        "research_rounds": 2,
+        "search_queries": 5,
+        "unique_sources": 15,
+        "verified_claims": 6,
         "verification_score": 1.0,
-        "termination_reason": "Maximum research rounds reached",
+        "termination_reason": "No new queries",
         "knowledge_gaps": [
-            "Specific hardware requirements for implementing tensor parallelism and pipeline parallelism."
+            "A comprehensive comparison of the energy efficiency impacts of pipeline parallelism, tensor parallelism, and data parallelism across different model sizes and architectures.",
+            "Detailed analysis of the optimal micro-batch sizes for different model architectures and hardware configurations.",
+            "Investigation into the scalability limits of pipeline parallelism, particularly when the number of stages exceeds 8, and the impact on performance and communication overhead."
         ]
     },
     {
@@ -161,38 +142,42 @@
         "question": "How do model quantization and knowledge distillation reduce transformer inference costs?",
         "evaluation_status": "success",
         "feedback": {
-            "faithfulness": "The answer is mostly satisfactory as it summarizes the key points from the evidence provided, but does not include specific examples or a broader comparative analysis as requested.",
-            "answer_relevance": "The answer directly addresses the original question by discussing how model quantization and knowledge distillation reduce transformer inference costs, using the provided evidence as support.",
-            "answer_completeness": "The answer addresses the expected topics and important parts of the original question, providing a comprehensive overview of how model quantization and knowledge distillation reduce transformer inference costs. It covers the key points such as reduced numerical precision, teacher-student learning, memory consumption, and inference latency. However, it does not provide specific examples or a comprehensive comparison across different transformer models and tasks.",
-            "citation_correctness": "The answer largely supports the claims made based on the provided evidence, but there are a few areas where the evidence could be more directly cited."
+            "faithfulness": "The answer is mostly satisfactory as it incorporates several findings from the provided evidence, but it does not provide specific examples or detailed comparisons that would make it fully satisfactory.",
+            "answer_relevance": "The answer directly addresses the original question by providing key findings related to how model quantization and knowledge distillation reduce transformer inference costs. It covers aspects such as accuracy retention, memory reduction, and inference speed gains, which are all relevant to the question.",
+            "answer_completeness": "The answer addresses the expected topics and important parts of the original question, but it does not provide a comprehensive coverage of all the expected topics. It focuses on knowledge distillation and model quantization, which are part of the expected topics, but does not include memory consumption, inference latency, and accuracy trade-offs as explicitly mentioned in the expected topics.",
+            "citation_correctness": "The answer contains some valid points supported by the evidence, but it also includes unsupported or partially supported claims. The rating of 3 reflects that the answer is partially satisfactory."
         },
         "unsupported_claims": [
-            "The answer does not provide specific examples of the impact of quantization on inference costs for different transformer models, as noted in the evidence."
+            "The answer does not provide specific examples of real-world applications where knowledge distillation and model quantization have led to significant cost savings and performance improvements in production environments.",
+            "The answer does not provide detailed comparisons of the exact accuracy retention rates for different knowledge distillation methods across various student architectures and settings.",
+            "The answer does not include a comprehensive analysis of the long-term stability and robustness of distilled student models in varying conditions and over time."
         ],
         "missing_topics": [
-            "The answer does not include specific examples of the impact of quantization on inference costs for different transformer models, which limits the ability to generalize the findings across various architectures."
+            "The answer does not address memory consumption, inference latency, and accuracy trade-offs."
         ],
         "faithfulness": 0.75,
         "answer_relevance": 0.75,
         "answer_completeness": 0.75,
-        "citation_correctness": 0.75,
-        "total_citations": 12,
+        "citation_correctness": 0.5,
+        "total_citations": 6,
         "unique_citations": 4,
-        "valid_citations": 12,
+        "valid_citations": 6,
         "citation_validity": 1.0,
-        "source_count": 5,
-        "unique_domains": 5,
-        "source_diversity": 1.0,
-        "research_latency_seconds": 275.43081540009007,
-        "evaluation_latency_seconds": 216.7648324999027,
+        "source_count": 7,
+        "unique_domains": 6,
+        "source_diversity": 0.8571428571428571,
+        "research_latency_seconds": 872.8036313001066,
+        "evaluation_latency_seconds": 373.72341010021046,
         "research_rounds": 3,
         "search_queries": 7,
-        "unique_sources": 17,
-        "verified_claims": 4,
-        "verification_score": 1.0,
+        "unique_sources": 21,
+        "verified_claims": 5,
+        "verification_score": 0.6666666666666666,
         "termination_reason": "Maximum research rounds reached",
         "knowledge_gaps": [
-            "Specific examples of the impact of quantization on inference costs for different transformer models are not provided."
+            "Detailed comparisons of the exact accuracy retention rates for different knowledge distillation methods across various student architectures and settings.",
+            "Specific examples of real-world applications where knowledge distillation and model quantization have led to significant cost savings and performance improvements in production environments.",
+            "A comprehensive analysis of the long-term stability and robustness of distilled student models in varying conditions and over time."
         ]
     }
 ]

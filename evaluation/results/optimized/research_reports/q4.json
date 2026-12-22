@@ -1,0 +1,143 @@
+{
+    "question_id": "q4",
+    "question": "Compare data parallelism, tensor parallelism, and pipeline parallelism in distributed deep learning.",
+    "expected_topics": [
+        "Data parallelism",
+        "Tensor parallelism",
+        "Pipeline parallelism",
+        "Communication overhead",
+        "Memory requirements"
+    ],
+    "answer": "# Research Report\n\n## Research Question\n\nCompare data parallelism, tensor parallelism, and pipeline parallelism in distributed deep learning.\n\n## Introduction\n\nThis report presents findings accepted by the evidence verification process. Each finding is linked to its supporting retrieved passages.\n\n## Key Findings\n\n1. Data parallelism in deep learning involves replicating the entire model across multiple devices and processing distinct minibatches of data in parallel. [4]\n\n2. Pipeline parallelism splits a deep neural network into sequential stages, each assigned to a compute device, and streams micro-batches through the pipeline in overlapping fashion. [1]\n\n3. Tensor parallelism distributes the weights and computations of a single layer across multiple GPUs, enabling the processing of large models that would otherwise be too large to fit on a single device. [3]\n\n4. Pipeline parallelism decomposes a deep neural network into sequential stages, each assigned to a compute device or device group. [1] [3] [5]\n\n5. Data parallelism replicates the entire deep learning model on each available processing unit, including model parameters and optimizer states. [2]\n\n6. Tensor parallelism splits the layer's operations across multiple GPUs, distributing the weights and computations of a single layer across devices. [3]\n\n## Remaining Knowledge Gaps\n\n- A comprehensive comparison of the energy efficiency impacts of pipeline parallelism, tensor parallelism, and data parallelism across different model sizes and architectures.\n- Detailed analysis of the optimal micro-batch sizes for different model architectures and hardware configurations.\n- Investigation into the scalability limits of pipeline parallelism, particularly when the number of stages exceeds 8, and the impact on performance and communication overhead.\n\n## Research Limitations\n\n- Candidate claims rejected during the final verification round: 0.\n- Findings depend on the quality and coverage of the retrieved evidence.\n- Automated verification does not guarantee factual correctness.\n- Claims with inconsistent verification judgments are excluded when disputed.\n\n## Conclusion\n\nThe research process produced 6 evidence-linked findings. These findings should be interpreted alongside the stated knowledge gaps and limitations.\n\n## Research Status\n\n- Research rounds: 2\n- Search queries attempted: 5\n- Sources collected: 15\n- Retained evidence passages: 7\n- Termination reason: No new queries",
+    "sources": [
+        {
+            "id": 11,
+            "title": "Pipeline Parallelism",
+            "url": "https://www.emergentmind.com/topics/pipeline-parallelism",
+            "content": "# Pipeline Parallelism - Pipeline parallelism is a method that partitions deep neural networks into sequential stages, enabling scalable training across multiple devices. - It leverages micro-batches and overlapping computations to reduce idle times and optimize hardware utilization in distributed settings. - Combining data and tensor parallelism, it manages memory footprints and boosts throughput in large-scale models. [...] Pipeline parallelism is a distributed model-parallel training and inference paradigm in which a deep neural network is partitioned into sequential “stages” mapped to different compute devices (typically GPUs or edge accelerators). Rather than propagating a full input batch through the entire network stage-by-stage, pipeline parallelism slices inputs into micro-batches and streams them through the device pipeline in overlapping fashion. [...] ## 1. Pipeline Parallelism Fundamentals and Taxonomy Pipeline parallelism decomposes a DNN of layers into (not necessarily equal-sized) contiguous partitions (stages), each assigned to a compute device or device group. Micro-batches are",
+            "bm25_score": 9.004857871571808,
+            "hybrid_score": 0.03252247488101534,
+            "rerank_score": 1.873708724975586,
+            "normalized_relevance": 1.0,
+            "source_quality_score": 0.5,
+            "final_score": 0.9249999999999999
+        },
+        {
+            "id": 3,
+            "title": "A Comprehensive Technical Report on Data-Parallel Distributed Training: From Foundations to State-of-the-Art Optimization | Uplatz Blog",
+            "url": "https://uplatz.com/blog/a-comprehensive-technical-report-on-data-parallel-distributed-training-from-foundations-to-state-of-the-art-optimization",
+            "content": "# The Paradigm of Data Parallelism in Deep Learning ## Conceptual Foundations: From SIMD to Modern Neural Networks speedup in the time required to train a model to convergence.3 Due to its conceptual simplicity and effectiveness, data parallelism is often the first and most common strategy employed for distributed training.3 ### The Core Mechanism: Model Replication and Data Sharding The operational mechanism of data parallelism in deep learning is defined by two concurrent actions: model replication and data sharding. [...] First, the entire deep learning model is replicated, creating an identical copy on each of the available processing units (e.g., GPUs).2 This replication is comprehensive, including not only the model’s parameters (weights and biases) but also the gradients computed during backpropagation and the states maintained by the optimizer (e.g., momentum buffers in SGD or first and second moments in Adam).3 [...] Second, the global batch of training data for a",
+            "bm25_score": 11.159680725449073,
+            "hybrid_score": 0.03252247488101534,
+            "rerank_score": 0.5346783995628357,
+            "normalized_relevance": 0.8237215362851199,
+            "source_quality_score": 0.5,
+            "final_score": 0.7751633058423518
+        },
+        {
+            "id": 8,
+            "title": "Tensor Parallelism: Definition & How It Works for LLMs | Inference Systems",
+            "url": "https://inferensys.com/glossary/large-language-model-operations/llm-deployment-and-serving/tensor-parallelism",
+            "content": "# Tensor Parallelism ## What Is Tensor Parallelism? Each device computes a portion of the layer's operations, such as a matrix multiplication, requiring synchronized communication (e.g., via `all-reduce` operations) between devices during both the forward and backward passes to combine partial results. This method is distinct from pipeline parallelism, which splits the model by layers, and is essential for serving models whose single layers are too large to fit on one device. [...] ## Key Characteristics of Tensor Parallelism ### Intra-Layer Model Splitting Unlike pipeline parallelism which splits the model by layers (inter-layer), tensor parallelism splits individual layers (intra-layer). The weights and computations of a single layer, such as a transformer's Multi-Head Attention or Feed-Forward Network, are distributed across multiple GPUs. Each GPU holds a shard of the weight matrix and processes a portion of the input, requiring an all-reduce communication operation to combine results before proceeding to the next",
+            "bm25_score": 5.143102132312196,
+            "hybrid_score": 0.031746031746031744,
+            "rerank_score": -0.547857940196991,
+            "normalized_relevance": 0.6812095712707579,
+            "source_quality_score": 0.5,
+            "final_score": 0.6540281355801442
+        },
+        {
+            "id": 0,
+            "title": "Data Parallelism: Definition & AI Training Guide | Inference Systems",
+            "url": "https://inferensys.com/glossary/neural-processing-unit-acceleration/parallelism-and-scheduling/data-parallelism",
+            "content": "# Data Parallelism ## What Is Data Parallelism? This strategy is foundational to scaling neural network training and inference, as it allows a large batch of data to be processed simultaneously. The core mechanism involves replicating the model—its architecture and parameters—onto each available processor. Each replica then processes a distinct minibatch of data independently, enabling near-linear scaling of throughput with the number of processors for computationally intensive, embarrassingly parallel workloads. [...] ## Core Mechanisms and Implementation ### Core Principle: Batch Splitting - Forward Pass: Each device computes the loss for its local data subset. - Gradient Calculation: Each device computes the gradients of the loss with respect to the model parameters using backpropagation. - Gradient Synchronization: Gradients from all devices are aggregated (typically averaged) across the parallel group. - Parameter Update: The aggregated gradients are used to update the shared model parameters, ensuring all devices have a consistent model state",
+            "bm25_score": 2.887748603816318,
+            "hybrid_score": 0.02967032967032967,
+            "rerank_score": -1.188744068145752,
+            "normalized_relevance": 0.5968392475320765,
+            "source_quality_score": 0.5,
+            "final_score": 0.582313360402265
+        },
+        {
+            "id": 12,
+            "title": "Pipeline Parallelism",
+            "url": "https://www.emergentmind.com/topics/pipeline-parallelism",
+            "content": "Pipeline Parallelism Fundamentals and Taxonomy Pipeline parallelism decomposes a DNN of layers into (not necessarily equal-sized) contiguous partitions (stages), each assigned to a compute device or device group. Micro-batches are injected into the pipeline, advancing stage-by-stage through forward and then backward computation. This achieves hardware utilization approaching the pipeline depth , subject to scheduling and communication constraints. Distinct categories arise:",
+            "bm25_score": 3.5156509620581406,
+            "hybrid_score": 0.030536130536130537,
+            "rerank_score": -1.464653730392456,
+            "normalized_relevance": 0.5605167457471014,
+            "source_quality_score": 0.5,
+            "final_score": 0.5514392338850361
+        },
+        {
+            "id": 15,
+            "title": "Optimizing Energy Efficiency in Large Language Model Inference Through Phase-Aware GPU Scheduling | Argonne National Laboratory",
+            "url": "https://www.anl.gov/event/optimizing-energy-efficiency-in-large-language-model-inference-through-phaseaware-gpu-scheduling",
+            "content": "# Optimizing Energy Efficiency in Large Language Model Inference Through Phase-Aware GPU Scheduling To provide an in-depth analysis, we conduct our experiments on these AI accelerator systems with models of different sizes (from 7B to 670B) and architectures (dense and mixture of experts (MoE)), with different parallel configurations (data parallelism, tensor parallelism and expert parallelism), precisions (bfloat16 and fp8), and with different batch sizes. [...] For a single device experiment, we compare the performance of a single GPU with models ranging from 7B to 32B parameters. For a node-wise experiment we compare the performance and energy efficiency of multi-GPU nodes on models ranging from 7B to 235B parameters, conductiing multiple combinations of tensor and data parallelism. We also compare expert and tensor parallelisms for MoE models with different numbers of experts (from 8 to 128) and sizes (from 56B to 670B parameters).",
+            "bm25_score": 8.939592006474697,
+            "hybrid_score": 0.03057889822595705,
+            "rerank_score": -0.601106584072113,
+            "normalized_relevance": 0.5953151288789901,
+            "source_quality_score": 0.9,
+            "final_score": 0.6410178595471415
+        },
+        {
+            "id": 18,
+            "title": "Pipeline Parallelism Deep Dive: Optimal Layer Partitioning Strategies for Multi-Billion Parameter Model Training | ClusterBid",
+            "url": "https://clusterbid.com/blog/pipeline-parallelism-optimal-layer-partitioning-strategies",
+            "content": "# Micro-Batch Sizing: The Critical Knob The relationship: global batch size = micro-batch size number of micro-batches. If you need a global batch size of 2M tokens for stability (common for Llama-class models), with 8192 tokens per sequence and 64 GPUs in the pipeline: you need roughly 4 micro-batches of size 8 per GPU, totaling 32 micro-batches. With P=8 stages and 1F1B schedule, the bubble is (8-1)/(2\\32) = ~11%. [...] # Hybrid Parallelism: Combining Pipeline with Tensor and Data For a 70B model on 128 H200 GPUs in 8 nodes of 16 GPUs each: tensor parallelism of 4 within the node, pipeline parallelism of 8 across node groups, and data parallelism of 4 on top. The key insight from production training runs: pipeline parallelism works best with 4-8 stages. Below 4 stages, data parallelism handles the scale more efficiently. Above 8 stages, the bubble overhead and inter-node communication latency degrade",
+            "bm25_score": 5.732699505463275,
+            "hybrid_score": 0.0288981288981289,
+            "rerank_score": -0.4153076708316803,
+            "normalized_relevance": 0.6256972080333508,
+            "source_quality_score": 0.5,
+            "final_score": 0.6068426268283481
+        }
+    ],
+    "context": "\nSource [1]\nTitle: Pipeline Parallelism\nURL: https://www.emergentmind.com/topics/pipeline-parallelism\nContent: # Pipeline Parallelism - Pipeline parallelism is a method that partitions deep neural networks into sequential stages, enabling scalable training across multiple devices. - It leverages micro-batches and overlapping computations to reduce idle times and optimize hardware utilization in distributed settings. - Combining data and tensor parallelism, it manages memory footprints and boosts throughput in large-scale models. [...] Pipeline parallelism is a distributed model-parallel training and inference paradigm in which a deep neural network is partitioned into sequential “stages” mapped to different compute devices (typically GPUs or edge accelerators). Rather than propagating a full input batch through the entire network stage-by-stage, pipeline parallelism slices inputs into micro-batches and streams them through the device pipeline in overlapping fashion. [...] ## 1. Pipeline Parallelism Fundamentals and Taxonomy Pipeline parallelism decomposes a DNN of layers into (not necessarily equal-sized) contiguous partitions (stages), each assigned to a compute device or device group. Micro-batches are\n\nSource [2]\nTitle: A Comprehensive Technical Report on Data-Parallel Distributed Training: From Foundations to State-of-the-Art Optimization | Uplatz Blog\nURL: https://uplatz.com/blog/a-comprehensive-technical-report-on-data-parallel-distributed-training-from-foundations-to-state-of-the-art-optimization\nContent: # The Paradigm of Data Parallelism in Deep Learning ## Conceptual Foundations: From SIMD to Modern Neural Networks speedup in the time required to train a model to convergence.3 Due to its conceptual simplicity and effectiveness, data parallelism is often the first and most common strategy employed for distributed training.3 ### The Core Mechanism: Model Replication and Data Sharding The operational mechanism of data parallelism in deep learning is defined by two concurrent actions: model replication and data sharding. [...] First, the entire deep learning model is replicated, creating an identical copy on each of the available processing units (e.g., GPUs).2 This replication is comprehensive, including not only the model’s parameters (weights and biases) but also the gradients computed during backpropagation and the states maintained by the optimizer (e.g., momentum buffers in SGD or first and second moments in Adam).3 [...] Second, the global batch of training data for a\n\nSource [3]\nTitle: Tensor Parallelism: Definition & How It Works for LLMs | Inference Systems\nURL: https://inferensys.com/glossary/large-language-model-operations/llm-deployment-and-serving/tensor-parallelism\nContent: # Tensor Parallelism ## What Is Tensor Parallelism? Each device computes a portion of the layer's operations, such as a matrix multiplication, requiring synchronized communication (e.g., via `all-reduce` operations) between devices during both the forward and backward passes to combine partial results. This method is distinct from pipeline parallelism, which splits the model by layers, and is essential for serving models whose single layers are too large to fit on one device. [...] ## Key Characteristics of Tensor Parallelism ### Intra-Layer Model Splitting Unlike pipeline parallelism which splits the model by layers (inter-layer), tensor parallelism splits individual layers (intra-layer). The weights and computations of a single layer, such as a transformer's Multi-Head Attention or Feed-Forward Network, are distributed across multiple GPUs. Each GPU holds a shard of the weight matrix and processes a portion of the input, requiring an all-reduce communication operation to combine results before proceeding to the next\n\nSource [4]\nTitle: Data Parallelism: Definition & AI Training Guide | Inference Systems\nURL: https://inferensys.com/glossary/neural-processing-unit-acceleration/parallelism-and-scheduling/data-parallelism\nContent: # Data Parallelism ## What Is Data Parallelism? This strategy is foundational to scaling neural network training and inference, as it allows a large batch of data to be processed simultaneously. The core mechanism involves replicating the model—its architecture and parameters—onto each available processor. Each replica then processes a distinct minibatch of data independently, enabling near-linear scaling of throughput with the number of processors for computationally intensive, embarrassingly parallel workloads. [...] ## Core Mechanisms and Implementation ### Core Principle: Batch Splitting - Forward Pass: Each device computes the loss for its local data subset. - Gradient Calculation: Each device computes the gradients of the loss with respect to the model parameters using backpropagation. - Gradient Synchronization: Gradients from all devices are aggregated (typically averaged) across the parallel group. - Parameter Update: The aggregated gradients are used to update the shared model parameters, ensuring all devices have a consistent model state\n\nSource [5]\nTitle: Pipeline Parallelism\nURL: https://www.emergentmind.com/topics/pipeline-parallelism\nContent: Pipeline Parallelism Fundamentals and Taxonomy Pipeline parallelism decomposes a DNN of layers into (not necessarily equal-sized) contiguous partitions (stages), each assigned to a compute device or device group. Micro-batches are injected into the pipeline, advancing stage-by-stage through forward and then backward computation. This achieves hardware utilization approaching the pipeline depth , subject to scheduling and communication constraints. Distinct categories arise:\n\nSource [6]\nTitle: Optimizing Energy Efficiency in Large Language Model Inference Through Phase-Aware GPU Scheduling | Argonne National Laboratory\nURL: https://www.anl.gov/event/optimizing-energy-efficiency-in-large-language-model-inference-through-phaseaware-gpu-scheduling\nContent: # Optimizing Energy Efficiency in Large Language Model Inference Through Phase-Aware GPU Scheduling To provide an in-depth analysis, we conduct our experiments on these AI accelerator systems with models of different sizes (from 7B to 670B) and architectures (dense and mixture of experts (MoE)), with different parallel configurations (data parallelism, tensor parallelism and expert parallelism), precisions (bfloat16 and fp8), and with different batch sizes. [...] For a single device experiment, we compare the performance of a single GPU with models ranging from 7B to 32B parameters. For a node-wise experiment we compare the performance and energy efficiency of multi-GPU nodes on models ranging from 7B to 235B parameters, conductiing multiple combinations of tensor and data parallelism. We also compare expert and tensor parallelisms for MoE models with different numbers of experts (from 8 to 128) and sizes (from 56B to 670B parameters).\n\nSource [7]\nTitle: Pipeline Parallelism Deep Dive: Optimal Layer Partitioning Strategies for Multi-Billion Parameter Model Training | ClusterBid\nURL: https://clusterbid.com/blog/pipeline-parallelism-optimal-layer-partitioning-strategies\nContent: # Micro-Batch Sizing: The Critical Knob The relationship: global batch size = micro-batch size number of micro-batches. If you need a global batch size of 2M tokens for stability (common for Llama-class models), with 8192 tokens per sequence and 64 GPUs in the pipeline: you need roughly 4 micro-batches of size 8 per GPU, totaling 32 micro-batches. With P=8 stages and 1F1B schedule, the bubble is (8-1)/(2\\32) = ~11%. [...] # Hybrid Parallelism: Combining Pipeline with Tensor and Data For a 70B model on 128 H200 GPUs in 8 nodes of 16 GPUs each: tensor parallelism of 4 within the node, pipeline parallelism of 8 across node groups, and data parallelism of 4 on top. The key insight from production training runs: pipeline parallelism works best with 4-8 stages. Below 4 stages, data parallelism handles the scale more efficiently. Above 8 stages, the bubble overhead and inter-node communication latency degrade\n",
+    "evaluation": {
+        "id": "q4",
+        "question": "Compare data parallelism, tensor parallelism, and pipeline parallelism in distributed deep learning.",
+        "evaluation_status": "success",
+        "feedback": {
+            "faithfulness": "The answer is mostly satisfactory as it accurately summarizes the key points from the provided evidence. However, it does not provide a comprehensive comparison of the three methods or delve into the remaining knowledge gaps as requested.",
+            "answer_relevance": "The answer directly addresses the original question by providing a comprehensive comparison of data parallelism, tensor parallelism, and pipeline parallelism in distributed deep learning. The answer synthesizes information from multiple sources to cover the key aspects of each technique, aligning with the expected topics. However, the answer does not include the specific knowledge gaps and limitations mentioned in the expected response, which could have been addressed to make it fully satisfactory.",
+            "answer_completeness": "The answer addresses the expected topics and important parts of the original question, but it does so in a somewhat fragmented manner and with some repetition. It provides a good overview of the three parallelism techniques but does not fully delve into the specific aspects like communication overhead and memory requirements as requested in the expected topics.",
+            "citation_correctness": "The answer contains several valid points supported by the evidence, but also includes some unsupported or partially supported claims. The rating of 3 reflects that the answer is partially satisfactory."
+        },
+        "unsupported_claims": [
+            "The answer does not provide a comprehensive comparison of data parallelism, tensor parallelism, and pipeline parallelism. It only touches on each method briefly and does not compare their strengths and weaknesses.",
+            "The answer does not address the remaining knowledge gaps, such as the energy efficiency impacts of the different parallelism methods and the optimal micro-batch sizes for different model architectures and hardware configurations."
+        ],
+        "missing_topics": [
+            "The answer does not provide a comprehensive comparison of the techniques, especially in terms of communication overhead and memory requirements, which are expected topics.",
+            "The answer repeats information about data parallelism and pipeline parallelism without adding new insights or addressing the specific aspects of tensor parallelism.",
+            "The answer does not include a discussion on the impact of these techniques on energy efficiency, which is an important aspect not covered in the expected topics."
+        ],
+        "faithfulness": 0.75,
+        "answer_relevance": 0.75,
+        "answer_completeness": 0.5,
+        "citation_correctness": 0.5,
+        "total_citations": 8,
+        "unique_citations": 5,
+        "valid_citations": 8,
+        "citation_validity": 1.0,
+        "source_count": 7,
+        "unique_domains": 5,
+        "source_diversity": 0.7142857142857143,
+        "research_latency_seconds": 585.6669540000148,
+        "evaluation_latency_seconds": 408.3376680999063,
+        "research_rounds": 2,
+        "search_queries": 5,
+        "unique_sources": 15,
+        "verified_claims": 6,
+        "verification_score": 1.0,
+        "termination_reason": "No new queries",
+        "knowledge_gaps": [
+            "A comprehensive comparison of the energy efficiency impacts of pipeline parallelism, tensor parallelism, and data parallelism across different model sizes and architectures.",
+            "Detailed analysis of the optimal micro-batch sizes for different model architectures and hardware configurations.",
+            "Investigation into the scalability limits of pipeline parallelism, particularly when the number of stages exceeds 8, and the impact on performance and communication overhead."
+        ]
+    }
+}

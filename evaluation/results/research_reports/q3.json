@@ -8,88 +8,111 @@
         "Hallucination limitations",
         "Citation support"
     ],
-    "answer": "### Research Report\n\n#### Introduction\n\nThis report examines how retrieval-augmented generation (RAG) reduces hallucinations in large language models (LLMs). RAG integrates external knowledge sources to improve the accuracy and reliability of LLM outputs. This report synthesizes findings from the provided sources, highlighting how RAG reduces hallucinations and its effectiveness in grounding outputs in verifiable facts. The report also acknowledges the limitations and gaps in the current research.\n\n#### Key Findings\n\n1. **Improvement in Accuracy and Reliability**: RAG enhances the accuracy and reliability of LLMs by incorporating external knowledge sources. [1] [2] [3]\n2. **Reduction in Hallucinations**: RAG effectively reduces hallucinations in LLMs by grounding their outputs in verifiable facts from external knowledge sources. [1] [2] [3]\n3. **Empirical Support**: The effectiveness of RAG in reducing hallucinations is supported by empirical analyses and experimental results. [1] [2] [3]\n4. **Implementation Steps**: RAG can be implemented through three steps: retrieval from a specified source, augmentation of the prompt with the context retrieved, and generation using the model and the augmented prompt. [3]\n\n#### Acknowledged Knowledge Gaps\n\nWhile the effectiveness of RAG in reducing hallucinations is well-established, there is a need for a detailed comparison of RAG's effectiveness compared to other techniques for reducing hallucinations. [4]\n\n#### Research Limitations\n\n1. **Implementation Complexity**: The implementation of RAG requires careful consideration of the retrieval and augmentation steps, which can be complex and resource-intensive.\n2. **Data Quality and Relevance**: The effectiveness of RAG depends on the quality and relevance of the external knowledge sources used for retrieval.\n3. **Generalizability**: The findings are specific to the LLMs and external knowledge sources used in the studies, and their generalizability to other models and sources is not established.\n\n#### Conclusion\n\nRetrieval-augmented generation (RAG) significantly reduces hallucinations in large language models by grounding their outputs in verifiable facts from external knowledge sources. Empirical evidence supports the effectiveness of RAG in improving the accuracy and reliability of LLMs. However, further research is needed to compare RAG's effectiveness with other techniques and to establish its generalizability across different models and knowledge sources.",
+    "answer": "# Research Report\n\n## Research Question\n\nExplain how retrieval-augmented generation reduces hallucinations in large language models.\n\n## Introduction\n\nThis report presents findings accepted by the evidence verification process. Each finding is linked to its supporting retrieved passages.\n\n## Key Findings\n\nInsufficient verified evidence to generate reliable research findings.\n\n## Remaining Knowledge Gaps\n\n- Detailed empirical studies comparing RAG with other hallucination mitigation techniques in various NLP tasks.\n- Analysis of the impact of different retrieval strategies (sparse, dense, multimodal) on the performance of RAG.\n- Investigating the scalability of RAG in handling large and diverse knowledge bases, including the impact of knowledge base size and freshness on hallucination reduction.\n\n## Research Limitations\n\n- Candidate claims rejected during the final verification round: 3.\n- Findings depend on the quality and coverage of the retrieved evidence.\n- Automated verification does not guarantee factual correctness.\n- Claims with inconsistent verification judgments are excluded when disputed.\n\n## Conclusion\n\nThe research process produced 0 evidence-linked findings. These findings should be interpreted alongside the stated knowledge gaps and limitations.\n\n## Research Status\n\n- Research rounds: 2\n- Search queries attempted: 5\n- Sources collected: 15\n- Retained evidence passages: 5\n- Termination reason: Research stagnation detected",
     "sources": [
         {
-            "id": 21,
+            "id": 5,
             "title": "International Journal of Scientific Research in Engineering and Management (IJSREM)",
             "url": "https://ijsrem.com/download/reducing-hallucination-in-large-language-models-using-retrieval-augmented-generation/fulltext.pdf",
-            "content": "# Reducing Hallucination in Large Language Models using Retrieval-Augmented Generation ## insights indicate that grounding responses in external knowledge improves factual reliability. [...] ## Advantages: Provides a systematic comparison of RAG ||Shuster|et|al. demonstrated||that| |---|---|---|---|---|---| |retrievalbased reduce hallucination compared to purely generative||dialogue|systems|significantly|| |models. factual grounding when external knowledge is|Their|experiments|showed|improved|| |incorporated.|| Ouyang|et|al. introduced||",
-            "bm25_score": 5.342055509835113,
-            "hybrid_score": 0.0315136476426799,
-            "rerank_score": 4.761542797088623
-        },
-        {
-            "id": 23,
-            "title": "Retrieval Augmentation Reduces Hallucination in Conversation — Grokipedia",
-            "url": "https://grokipedia.com/page/210407567",
-            "content": "Authored by Kurt Shuster, Spencer Poff, Moya Chen, Douwe Kiela, and Jason Weston from Facebook AI Research, the paper demonstrates that integrating retrieval mechanisms—such as retrievers, rankers, and encoder-decoders—into conversational AI systems can reduce hallucinations by over 60% while grounding responses in verifiable facts from external knowledge sources. [\\[1\\]](#ref-1) Originally posted on arXiv on April 15, 2021, it was later published in the [\\[1\\]](#ref-1) [...] # Publication and Overview ## Abstract and Key Contributions To address this, the paper introduces retrieval-augmented architectures that integrate retrievers, rankers, and generators to ground outputs in external knowledge sources, achieving over 60% reduction in hallucinations while maintaining response fluency and coherence. The work's key contributions include: (1) an empirical analysis of retrieval components' effectiveness specifically in dialogue contexts, highlighting their role in mitigating factual errors; (2) the development of a dense",
-            "bm25_score": 3.7707109698208816,
-            "hybrid_score": 0.029910714285714284,
-            "rerank_score": 3.2013652324676514
+            "content": "# Reducing Hallucination in Large Language Models using Retrieval-Augmented Generation ## Advantages: - Demonstrated the power of scaling in language models, establishing a foundation for modern LLMs. - Few-shot learning reduces the dependence on large labeled datasets for downstream tasks. - Achieved state-of-the-art performance across multiple NLP benchmarks without task-specific fine-tuning. © 2026, IJSREM | <u> | Page 1 - Separates the retrieval component from the ### Limitations: generative model, allowing each to be - The model has no mechanism for factual [...] verifiable knowledge, directly reducing hallucination. such as query rewriting, re-ranking, and context - High entropy does not always indicate filtering to enhance retrieval performance. hallucination; in creative or open-ended tasks, variance is expected and desirable. Advantages: [...] - Performance is constrained by the scope and freshness of the knowledge base; outdated information can still lead to incorrect responses. - Requires efficient indexing and retrieval infrastructure, which may",
+            "bm25_score": 5.306881116786653,
+            "hybrid_score": 0.031746031746031744,
+            "rerank_score": 5.026957988739014,
+            "normalized_relevance": 1.0,
+            "source_quality_score": 0.5,
+            "final_score": 0.9249999999999999
         },
         {
             "id": 0,
-            "title": "What is retrieval-augmented generation? More accurate and reliable LLMs | InfoWorld",
-            "url": "https://www.infoworld.com/article/2335814/what-is-retrieval-augmented-generation-more-accurate-and-reliable-llms.html",
-            "content": "Retrieval-augmented generation (RAG) is a technique used to “ground” large language models (LLMs) with specific data sources, often sources that weren’t included in the models’ original training. RAG’s three steps are retrieval from a specified source, augmentation of the prompt with the context retrieved from the source, and then generation using the model and the augmented prompt.",
-            "bm25_score": 5.8113206207855175,
-            "hybrid_score": 0.031024531024531024,
-            "rerank_score": 2.972001075744629
+            "title": "RAG Explained: How Retrieval-Augmented Generation Works",
+            "url": "https://techshooked.com/rag-explained-how-retrieval-augmented-generation-works",
+            "content": "Retrieval-Augmented Generation is an AI architecture pattern that extends a large language model with an external retrieval step so responses are grounded in facts pulled from a knowledge source at query time, not only in data encoded during training. The approach treats the model as a reasoning and language engine while delegating the supply of facts to a separate retrieval system. That division is the whole point: the model writes the answer, and a search layer feeds it the evidence. [...] Retrieval-Augmented Generation (RAG) became the default way to put a large language model (LLM) to work on information it never saw during training. Instead of fine-tuning a model every time the underlying data shifts, a RAG system queries a knowledge base, retrieves the most relevant passages, and hands them to the model as context. The result is grounded generation: output anchored to specific retrieved text rather than to the",
+            "bm25_score": 3.7052878500575352,
+            "hybrid_score": 0.030309988518943745,
+            "rerank_score": 3.684495210647583,
+            "normalized_relevance": 0.8569823786509809,
+            "source_quality_score": 0.5,
+            "final_score": 0.8034350218533337
         },
         {
             "id": 2,
-            "title": "https://www.eweek.com/artificial-intelligence/what-is-retrieval-augmented-generation-rag/",
-            "url": "https://www.eweek.com/artificial-intelligence/what-is-retrieval-augmented-generation-rag",
-            "content": "# What is Retrieval-Augmented Generation? How it Works & Use Cases Retrieval-augmented generation, or RAG, is a technique for enhancing the output of large language models by incorporating information from external knowledge bases or sources. By retrieving relevant data or documents before generating a response, RAG improves the generated text’s accuracy, reliability, and informativeness. This approach helps ground the generated content in external sources of information, ensuring that the output is more contextually relevant and factually accurate.",
-            "bm25_score": 6.566989334076546,
-            "hybrid_score": 0.031054405392392875,
-            "rerank_score": 2.7224700450897217
+            "title": "Retrieval-Augmented Generation",
+            "url": "https://www.emergentmind.com/topics/retrieval-augmented-generation-0aa4274e-e730-4e52-8337-1cd8cc4eadd5",
+            "content": "# Retrieval-Augmented Generation - Retrieval-Augmented Generation is a framework that augments large language models by integrating external knowledge retrieval to improve contextual accuracy. - It employs diverse retrieval strategies—such as sparse, dense, and multimodal methods—and integrates them through techniques like attention fusion and adaptive retrieval. - RAG offers enhanced factual grounding, dynamic knowledge updates, and robust performance in tasks ranging from dialogue to code generation.",
+            "bm25_score": 4.205250655474649,
+            "hybrid_score": 0.030330882352941176,
+            "rerank_score": 3.312208890914917,
+            "normalized_relevance": 0.8173213133478207,
+            "source_quality_score": 0.5,
+            "final_score": 0.7697231163456475
         },
         {
-            "id": 6,
-            "title": "Repply AI | How Retrieval Augmented Generation Reduces LLM Hallucinations",
-            "url": "https://repply.ai/blog/llm-hullucinations",
-            "content": "# How Retrieval Augmented Generation Reduces LLM Hallucinations ## Advantages of RAG in Addressing Hallucinations RAG offers several advantages in addressing LLM hallucinations: * Knowledge base content: By retrieving contextually relevant information from external sources, RAG enriches the generative process with additional knowledge and context, reducing hallucinations. [...] * Contextual understanding: RAG enables LLMs to better understand context by supplementing them with external knowledge, improving their ability to generate appropriate responses. * Reduction of errors: By accessing external knowledge bases, RAG reduces errors and inaccuracies in generated responses, improving the overall quality and reliability of LLM outputs.",
-            "bm25_score": 10.07920125515275,
+            "id": 11,
+            "title": "A Systematic Review of Hallucination Mitigation in Large Language Models Using Retrieval-Augmented Generation",
+            "url": "https://ijctjournal.org/wp-content/uploads/2026/10/A-Systematic-Review-of-Hallucination-Mitigation-in-Large-Language-Models-Using-1.pdf",
+            "content": "# A Systematic Review of Hallucination Mitigation in Large Language Models Using Retrieval-Augmented Generation ## 2. LITERATURE REVIEW International Journal of Computer Techniques – IJCT Volume 13 Issue 5, October 2026 | showing that not always beneficial. | retrieving | information | | indiscriminately is | Author & Year | Research Topic | Method | Main Finding | Limitation | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | Lewis et al. (2020) | RAG | Retriever + generator | Combines parametric and external knowledge. | D reetrpieevneddent on evidence. | therefore | include | are more suitable for measuring [...] | G (2a0o23e)t al. | RAG Survey | Naive, advanced and modular RAG | Organizes major components and challenges. | Does not solve retrieval errors. | hallucination, without | compare retrieval [...] | Béchard & Ayala",
+            "bm25_score": 3.189881592587638,
+            "hybrid_score": 0.030090497737556562,
+            "rerank_score": 3.2997467517852783,
+            "normalized_relevance": 0.8159936746793017,
+            "source_quality_score": 0.5,
+            "final_score": 0.7685946234774064
+        },
+        {
+            "id": 8,
+            "title": "On the Performance of Large Language Models, Hallucinations, and Mitigation Techniques - PART 3 | AWS Builder Center",
+            "url": "https://builder.aws.com/content/2kIIT7zwsZd2c99kg81gT1SN7L5/on-the-performance-of-large-language-models-hallucinations-and-mitigation-techniques-part-3",
+            "content": "# On the Performance of Large Language Models, Hallucinations, and Mitigation Techniques - PART 3 ## Mitigating Data-related Hallucination ### Retrieval-Augmented Generation However, these models come with drawbacks: they face challenges in expanding or revis- ing their memory, struggle to transparently explain their predictions, and may generate ”hallucinations.” Hybrid models that integrate parametric memory with non-parametric (e.g., retrieval-based) memories offer a potential solution to these issues. This approach allows for direct revision and expansion of knowledge, as well as the inspection and interpretation of accessed information.",
+            "bm25_score": 6.724393193122154,
             "hybrid_score": 0.03278688524590164,
-            "rerank_score": 1.9816961288452148
+            "rerank_score": 2.9071266651153564,
+            "normalized_relevance": 0.7741663765182248,
+            "source_quality_score": 0.5,
+            "final_score": 0.733041420040491
         }
     ],
-    "context": "\nSource [1]\nTitle: International Journal of Scientific Research in Engineering and Management (IJSREM)\nURL: https://ijsrem.com/download/reducing-hallucination-in-large-language-models-using-retrieval-augmented-generation/fulltext.pdf\nContent: # Reducing Hallucination in Large Language Models using Retrieval-Augmented Generation ## insights indicate that grounding responses in external knowledge improves factual reliability. [...] ## Advantages: Provides a systematic comparison of RAG ||Shuster|et|al. demonstrated||that| |---|---|---|---|---|---| |retrievalbased reduce hallucination compared to purely generative||dialogue|systems|significantly|| |models. factual grounding when external knowledge is|Their|experiments|showed|improved|| |incorporated.|| Ouyang|et|al. introduced||\n\nSource [2]\nTitle: Retrieval Augmentation Reduces Hallucination in Conversation — Grokipedia\nURL: https://grokipedia.com/page/210407567\nContent: Authored by Kurt Shuster, Spencer Poff, Moya Chen, Douwe Kiela, and Jason Weston from Facebook AI Research, the paper demonstrates that integrating retrieval mechanisms—such as retrievers, rankers, and encoder-decoders—into conversational AI systems can reduce hallucinations by over 60% while grounding responses in verifiable facts from external knowledge sources. [\\[1\\]](#ref-1) Originally posted on arXiv on April 15, 2021, it was later published in the [\\[1\\]](#ref-1) [...] # Publication and Overview ## Abstract and Key Contributions To address this, the paper introduces retrieval-augmented architectures that integrate retrievers, rankers, and generators to ground outputs in external knowledge sources, achieving over 60% reduction in hallucinations while maintaining response fluency and coherence. The work's key contributions include: (1) an empirical analysis of retrieval components' effectiveness specifically in dialogue contexts, highlighting their role in mitigating factual errors; (2) the development of a dense\n\nSource [3]\nTitle: What is retrieval-augmented generation? More accurate and reliable LLMs | InfoWorld\nURL: https://www.infoworld.com/article/2335814/what-is-retrieval-augmented-generation-more-accurate-and-reliable-llms.html\nContent: Retrieval-augmented generation (RAG) is a technique used to “ground” large language models (LLMs) with specific data sources, often sources that weren’t included in the models’ original training. RAG’s three steps are retrieval from a specified source, augmentation of the prompt with the context retrieved from the source, and then generation using the model and the augmented prompt.\n\nSource [4]\nTitle: https://www.eweek.com/artificial-intelligence/what-is-retrieval-augmented-generation-rag/\nURL: https://www.eweek.com/artificial-intelligence/what-is-retrieval-augmented-generation-rag\nContent: # What is Retrieval-Augmented Generation? How it Works & Use Cases Retrieval-augmented generation, or RAG, is a technique for enhancing the output of large language models by incorporating information from external knowledge bases or sources. By retrieving relevant data or documents before generating a response, RAG improves the generated text’s accuracy, reliability, and informativeness. This approach helps ground the generated content in external sources of information, ensuring that the output is more contextually relevant and factually accurate.\n\nSource [5]\nTitle: Repply AI | How Retrieval Augmented Generation Reduces LLM Hallucinations\nURL: https://repply.ai/blog/llm-hullucinations\nContent: # How Retrieval Augmented Generation Reduces LLM Hallucinations ## Advantages of RAG in Addressing Hallucinations RAG offers several advantages in addressing LLM hallucinations: * Knowledge base content: By retrieving contextually relevant information from external sources, RAG enriches the generative process with additional knowledge and context, reducing hallucinations. [...] * Contextual understanding: RAG enables LLMs to better understand context by supplementing them with external knowledge, improving their ability to generate appropriate responses. * Reduction of errors: By accessing external knowledge bases, RAG reduces errors and inaccuracies in generated responses, improving the overall quality and reliability of LLM outputs.\n",
+    "context": "\nSource [1]\nTitle: International Journal of Scientific Research in Engineering and Management (IJSREM)\nURL: https://ijsrem.com/download/reducing-hallucination-in-large-language-models-using-retrieval-augmented-generation/fulltext.pdf\nContent: # Reducing Hallucination in Large Language Models using Retrieval-Augmented Generation ## Advantages: - Demonstrated the power of scaling in language models, establishing a foundation for modern LLMs. - Few-shot learning reduces the dependence on large labeled datasets for downstream tasks. - Achieved state-of-the-art performance across multiple NLP benchmarks without task-specific fine-tuning. © 2026, IJSREM | <u> | Page 1 - Separates the retrieval component from the ### Limitations: generative model, allowing each to be - The model has no mechanism for factual [...] verifiable knowledge, directly reducing hallucination. such as query rewriting, re-ranking, and context - High entropy does not always indicate filtering to enhance retrieval performance. hallucination; in creative or open-ended tasks, variance is expected and desirable. Advantages: [...] - Performance is constrained by the scope and freshness of the knowledge base; outdated information can still lead to incorrect responses. - Requires efficient indexing and retrieval infrastructure, which may\n\nSource [2]\nTitle: RAG Explained: How Retrieval-Augmented Generation Works\nURL: https://techshooked.com/rag-explained-how-retrieval-augmented-generation-works\nContent: Retrieval-Augmented Generation is an AI architecture pattern that extends a large language model with an external retrieval step so responses are grounded in facts pulled from a knowledge source at query time, not only in data encoded during training. The approach treats the model as a reasoning and language engine while delegating the supply of facts to a separate retrieval system. That division is the whole point: the model writes the answer, and a search layer feeds it the evidence. [...] Retrieval-Augmented Generation (RAG) became the default way to put a large language model (LLM) to work on information it never saw during training. Instead of fine-tuning a model every time the underlying data shifts, a RAG system queries a knowledge base, retrieves the most relevant passages, and hands them to the model as context. The result is grounded generation: output anchored to specific retrieved text rather than to the\n\nSource [3]\nTitle: Retrieval-Augmented Generation\nURL: https://www.emergentmind.com/topics/retrieval-augmented-generation-0aa4274e-e730-4e52-8337-1cd8cc4eadd5\nContent: # Retrieval-Augmented Generation - Retrieval-Augmented Generation is a framework that augments large language models by integrating external knowledge retrieval to improve contextual accuracy. - It employs diverse retrieval strategies—such as sparse, dense, and multimodal methods—and integrates them through techniques like attention fusion and adaptive retrieval. - RAG offers enhanced factual grounding, dynamic knowledge updates, and robust performance in tasks ranging from dialogue to code generation.\n\nSource [4]\nTitle: A Systematic Review of Hallucination Mitigation in Large Language Models Using Retrieval-Augmented Generation\nURL: https://ijctjournal.org/wp-content/uploads/2026/10/A-Systematic-Review-of-Hallucination-Mitigation-in-Large-Language-Models-Using-1.pdf\nContent: # A Systematic Review of Hallucination Mitigation in Large Language Models Using Retrieval-Augmented Generation ## 2. LITERATURE REVIEW International Journal of Computer Techniques – IJCT Volume 13 Issue 5, October 2026 | showing that not always beneficial. | retrieving | information | | indiscriminately is | Author & Year | Research Topic | Method | Main Finding | Limitation | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | | Lewis et al. (2020) | RAG | Retriever + generator | Combines parametric and external knowledge. | D reetrpieevneddent on evidence. | therefore | include | are more suitable for measuring [...] | G (2a0o23e)t al. | RAG Survey | Naive, advanced and modular RAG | Organizes major components and challenges. | Does not solve retrieval errors. | hallucination, without | compare retrieval [...] | Béchard & Ayala\n\nSource [5]\nTitle: On the Performance of Large Language Models, Hallucinations, and Mitigation Techniques - PART 3 | AWS Builder Center\nURL: https://builder.aws.com/content/2kIIT7zwsZd2c99kg81gT1SN7L5/on-the-performance-of-large-language-models-hallucinations-and-mitigation-techniques-part-3\nContent: # On the Performance of Large Language Models, Hallucinations, and Mitigation Techniques - PART 3 ## Mitigating Data-related Hallucination ### Retrieval-Augmented Generation However, these models come with drawbacks: they face challenges in expanding or revis- ing their memory, struggle to transparently explain their predictions, and may generate ”hallucinations.” Hybrid models that integrate parametric memory with non-parametric (e.g., retrieval-based) memories offer a potential solution to these issues. This approach allows for direct revision and expansion of knowledge, as well as the inspection and interpretation of accessed information.\n",
     "evaluation": {
         "id": "q3",
         "question": "Explain how retrieval-augmented generation reduces hallucinations in large language models.",
         "evaluation_status": "success",
         "feedback": {
-            "faithfulness": "The evidence directly supports the answer provided, as it outlines the effectiveness of retrieval-augmented generation (RAG) in reducing hallucinations in large language models (LLMs) and its grounding in verifiable facts from external knowledge sources.",
-            "answer_relevance": "The answer directly addresses the original question by explaining how retrieval-augmented generation reduces hallucinations in large language models, using the provided evidence as support.",
-            "answer_completeness": "The answer directly addresses the expected topics and important parts of the original question, providing a comprehensive overview of how retrieval-augmented generation reduces hallucinations in large language models.",
-            "citation_correctness": "The answer largely supports the claims made in the question using the provided evidence. The evidence from sources [1] and [2] directly supports the answer's claims about how RAG reduces hallucinations and its effectiveness in grounding outputs in verifiable facts. The answer also acknowledges the limitations and gaps in the current research, which is a positive aspect. However, the answer could benefit from including more specific citations from the evidence sources to strengthen its claims."
+            "faithfulness": "The answer is mostly incorrect or unsupported because it states that there are no evidence-linked findings, which contradicts the provided evidence. The evidence does support the claim that retrieval-augmented generation reduces hallucinations in large language models, but the answer does not provide specific evidence to support this claim.",
+            "answer_relevance": "The answer does not directly address the original question about how retrieval-augmented generation reduces hallucinations in large language models. Instead, it provides a general introduction and mentions some research gaps, but does not provide a specific explanation based on the evidence provided.",
+            "answer_completeness": "The answer does not directly address the expected topics and important parts of the original question. It acknowledges the limitations and gaps in the research but does not provide a detailed explanation of how retrieval-augmented generation reduces hallucinations.",
+            "citation_correctness": "The evidence provided does not directly support the claims made in the answer, as the answer does not cite any specific evidence passages that directly support the claims about how retrieval-augmented generation reduces hallucinations in large language models. The evidence focuses more on the concept of retrieval-augmented generation and its advantages, limitations, and potential solutions to hallucinations, but does not provide specific evidence for how it reduces hallucinations."
         },
-        "unsupported_claims": [],
-        "missing_topics": [],
-        "faithfulness": 1.0,
-        "answer_relevance": 1.0,
-        "answer_completeness": 1.0,
-        "citation_correctness": 0.75,
-        "total_citations": 11,
-        "unique_citations": 4,
-        "valid_citations": 11,
-        "citation_validity": 1.0,
+        "unsupported_claims": [
+            "The answer claims there are no evidence-linked findings, which is inconsistent with the provided evidence."
+        ],
+        "missing_topics": [
+            "The answer does not provide a clear explanation of how retrieval-augmented generation reduces hallucinations.",
+            "The answer focuses more on research gaps and limitations rather than addressing the core question.",
+            "The answer does not mention external knowledge retrieval, evidence grounding, document relevance, or citation support, which are expected topics."
+        ],
+        "faithfulness": 0.25,
+        "answer_relevance": 0.25,
+        "answer_completeness": 0.25,
+        "citation_correctness": 0.25,
+        "total_citations": 0,
+        "unique_citations": 0,
+        "valid_citations": 0,
+        "citation_validity": 0.0,
         "source_count": 5,
         "unique_domains": 5,
         "source_diversity": 1.0,
-        "research_latency_seconds": 2354.3864712999202,
-        "evaluation_latency_seconds": 190.25993049982935,
-        "research_rounds": 3,
-        "search_queries": 7,
-        "unique_sources": 18,
-        "verified_claims": 4,
-        "verification_score": 1.0,
-        "termination_reason": "Maximum research rounds reached",
+        "research_latency_seconds": 392.81122669996694,
+        "evaluation_latency_seconds": 254.28319510025904,
+        "research_rounds": 2,
+        "search_queries": 5,
+        "unique_sources": 15,
+        "verified_claims": 0,
+        "verification_score": 0.0,
+        "termination_reason": "Research stagnation detected",
         "knowledge_gaps": [
-            "Detailed comparison of RAG's effectiveness compared to other techniques for reducing hallucinations."
+            "Detailed empirical studies comparing RAG with other hallucination mitigation techniques in various NLP tasks.",
+            "Analysis of the impact of different retrieval strategies (sparse, dense, multimodal) on the performance of RAG.",
+            "Investigating the scalability of RAG in handling large and diverse knowledge bases, including the impact of knowledge base size and freshness on hallucination reduction."
         ]
     }
 }
